@@ -14,7 +14,8 @@ entiteit voor een taak die in het zonemenu aanstaat**: heeft een zone geen koele
 | `Gewenst verwarmen` (per zone) | Tot welke temperatuur de zone verwarmt. Setpoint en stoppunt volgen. |
 | `Gewenst koelen` (per zone) | Tot welke temperatuur de zone koelt. |
 | `Dode band verwarmen` / `koelen` (per zone) | Hoever de kamer mag zakken (of oplopen) voor hij weer begint. Standaard verborgen onder "Configuratie". |
-| `Verschuiving verwarmen` / `koelen` (hele huis) | Tel er bij elke zone tegelijk graden bij op of af. Visite? Zet hem op +2. |
+| `Verschuiving verwarmen` / `koelen` (per zone) | Tel er bij één zone graden bij op of af, bovenop de verschuiving van het hele huis. Handig voor zones met radiatorkleppen. |
+| `Verschuiving verwarmen` / `koelen` (hele huis) | Tel er bij elke zone tegelijk graden bij op of af. Samen met de verschuiving van de zone is het maximaal ±5 °C: huis +5 en zone +5 geeft voor die zone +5, niet +10. Visite? Zet hem op +2. |
 | `Terugzetten na (uren)` | Optionele timer: na zoveel uur valt alles terug op het menu. 0 betekent nooit. De timer loopt vanaf de laatste wijziging. |
 | `Terugzetten bij slapen` / `Terugzetten bij weg` | Optioneel: laat alles vervallen zodra het huis gaat slapen of leeg raakt. |
 | knop `Nu terugzetten` | Alles in één keer terug naar het menu. |
@@ -55,16 +56,26 @@ entities:
     name: Gewenst verwarmen
   - entity: number.woonkamer_gewenst_koelen
     name: Gewenst koelen
+  - entity: number.woonkamer_verschuiving_verwarmen
+    name: Verschuiving verwarmen
+  - entity: number.woonkamer_verschuiving_koelen
+    name: Verschuiving koelen
   - type: section
     label: Zolder
   - entity: number.zolder_gewenst_verwarmen
     name: Gewenst verwarmen
   - entity: number.zolder_gewenst_koelen
     name: Gewenst koelen
+  - entity: number.zolder_verschuiving_verwarmen
+    name: Verschuiving verwarmen
+  - entity: number.zolder_verschuiving_koelen
+    name: Verschuiving koelen
   - type: section
     label: Slaapkamer
   - entity: number.slaapkamer_gewenst_koelen
     name: Gewenst koelen
+  - entity: number.slaapkamer_verschuiving_koelen
+    name: Verschuiving koelen
   - type: section
     label: Terugzetten
   - entity: number.climate_director_terugzetten_na_uren
@@ -77,7 +88,7 @@ entities:
     name: Nu terugzetten
 ```
 
-Voor visite zet je `Verschuiving verwarmen` op +2 (of de gewenste temperatuur van één zone hoger)
+Voor visite zet je `Verschuiving verwarmen` op +2 (of de verschuiving of gewenste temperatuur van één zone hoger)
 en laat je de timer of een schakelaar het later terugzetten.
 
 ---
@@ -92,7 +103,8 @@ and duty (heating, cooling) the integration creates two entities, plus a few for
 | `Wanted heating` (per zone) | The temperature the zone heats to. Setpoint and stop point follow. |
 | `Wanted cooling` (per zone) | The temperature the zone cools to. |
 | `Heating dead band` / `Cooling dead band` (per zone) | How far the room may drift before it starts again. Hidden under "Configuration" by default. |
-| `Heating shift` / `Cooling shift` (whole house) | Add or remove degrees in every zone at once. Visitors? Set it to +2. |
+| `Heating shift` / `Cooling shift` (per zone) | Add or remove degrees in one zone, on top of the house-wide shift. Handy for zones with radiator valves. |
+| `Heating shift` / `Cooling shift` (whole house) | Add or remove degrees in every zone at once. Visitors? Set it to +2. House and zone shift together are capped at ±5 °C: house +5 and zone +5 gives +5 for that zone, not +10. |
 | `Reset after (hours)` | Optional timer: after this many hours everything falls back on the menu. 0 means never. It counts from the last change. |
 | `Reset when sleeping` / `Reset when away` | Optional: let everything lapse the moment the house goes to sleep or empties. |
 | button `Reset now` | Everything back to the menu at once. |
@@ -133,16 +145,26 @@ entities:
     name: Wanted heating
   - entity: number.living_room_wanted_cooling
     name: Wanted cooling
+  - entity: number.living_room_heating_shift
+    name: Heating shift
+  - entity: number.living_room_cooling_shift
+    name: Cooling shift
   - type: section
     label: Attic
   - entity: number.attic_wanted_heating
     name: Wanted heating
   - entity: number.attic_wanted_cooling
     name: Wanted cooling
+  - entity: number.attic_heating_shift
+    name: Heating shift
+  - entity: number.attic_cooling_shift
+    name: Cooling shift
   - type: section
     label: Bedroom
   - entity: number.bedroom_wanted_cooling
     name: Wanted cooling
+  - entity: number.bedroom_cooling_shift
+    name: Cooling shift
   - type: section
     label: Reset
   - entity: number.climate_director_reset_after_hours
@@ -155,5 +177,5 @@ entities:
     name: Reset now
 ```
 
-For visitors set `Heating shift` to +2 (or raise one zone's wanted temperature) and let the timer
+For visitors set `Heating shift` to +2 (or raise one zone's shift or wanted temperature) and let the timer
 or a switch put it back later.

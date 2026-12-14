@@ -879,6 +879,12 @@
       "zone_cool_band": {
         "name": "Banda muerta refriger."
       },
+      "zone_heat_shift": {
+        "name": "Desplaz. calefacción"
+      },
+      "zone_cool_shift": {
+        "name": "Desplaz. refriger."
+      },
       "heat_shift": {
         "name": "Desplaz. calefacción"
       },

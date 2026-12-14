@@ -20,6 +20,7 @@ from custom_components.climate_director.engine import (
 )
 from custom_components.climate_director.engine.comfort import (
     GAP,
+    SHIFT_LIMIT,
     Comfort,
     apply_comfort,
     stop_point,
@@ -123,6 +124,36 @@ class TestDeriving:
         assert stop_point(only(applied, "a").heat, HEAT) == 22.0
         assert stop_point(only(applied, "b").heat, HEAT) == 22.5
         assert only(applied, "b").cool == zone_with().cool
+
+    def test_a_zone_shift_comes_on_top_of_the_house_wide_one(self) -> None:
+        config = config_of(zone_with(zone_id="a"), zone_with(zone_id="b"))
+        applied = apply_comfort(config, Comfort(shift={HEAT: 1.0}, zone_shift={("a", HEAT): 0.5}))
+        assert stop_point(only(applied, "a").heat, HEAT) == 22.5
+        assert stop_point(only(applied, "b").heat, HEAT) == 22.0
+
+    def test_a_zone_shift_alone_moves_only_that_zone(self) -> None:
+        config = config_of(zone_with(zone_id="a"), zone_with(zone_id="b"))
+        applied = apply_comfort(config, Comfort(zone_shift={("a", HEAT): -1.0}))
+        assert stop_point(only(applied, "a").heat, HEAT) == 20.0
+        assert only(applied, "b").heat == zone_with().heat
+
+    def test_house_and_zone_shift_together_stay_within_the_limit(self) -> None:
+        comfort = Comfort(shift={HEAT: 5.0}, zone_shift={("a", HEAT): 5.0, ("b", HEAT): -5.0})
+        assert comfort.shift_for("a", HEAT) == SHIFT_LIMIT
+        assert comfort.shift_for("b", HEAT) == 0.0
+        assert (
+            Comfort(shift={COOL: -5.0}, zone_shift={("a", COOL): -5.0}).shift_for("a", COOL)
+            == -SHIFT_LIMIT
+        )
+
+    def test_a_zone_shift_of_zero_is_no_request(self) -> None:
+        config = config_of(zone_with())
+        assert apply_comfort(config, Comfort(zone_shift={("z", HEAT): 0.0})).config is config
+
+    def test_a_zone_shift_is_capped_against_cooling_too(self) -> None:
+        applied = apply_comfort(config_of(zone_with()), Comfort(zone_shift={("z", HEAT): 4.0}))
+        assert [c.family for c in applied.capped] == [HEAT]
+        assert stop_point(only(applied).heat, HEAT) < only(applied).cool.start_at
 
     def test_a_zone_without_the_duty_is_left_alone(self) -> None:
         zone = zone_with(cool=None)

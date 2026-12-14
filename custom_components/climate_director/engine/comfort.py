@@ -13,7 +13,9 @@ temperatuur* moet de zone verwarmen (of koelen), en *hoe ver* mag hij zakken
 * Het setpoint houdt zijn afstand tot het stoppunt zoals de configuratie hem
   had; bij een standaardconfiguratie is dat nul.
 
-Een huisbrede verschuiving telt bij het gewenste punt van elke zone op.
+Een huisbrede verschuiving telt bij het gewenste punt van elke zone op. Een
+verschuiving per zone telt daar nog bij op; samen blijven ze binnen `SHIFT_LIMIT`
+(±5 °C), dus het hele huis +5 en een zone nog eens +5 geeft voor die zone +5.
 
 Het resultaat is een nieuwe, onveranderlijke `DirectorConfig`; `decide()` en de
 rest van de engine merken er niets van. Zonder invoer komt precies dezelfde
@@ -30,7 +32,9 @@ it starts again. The rest follows.
 * The setpoint keeps its distance to the stop point as the configuration had
   it; in a default configuration that is zero.
 
-A house-wide shift is added to every zone's wanted point.
+A house-wide shift is added to every zone's wanted point. A per-zone shift is
+added on top of that; together they stay within `SHIFT_LIMIT` (±5 °C), so the
+whole house +5 and one zone another +5 still gives +5 for that zone.
 
 The result is a new, immutable `DirectorConfig`; `decide()` and the rest of
 the engine notice nothing. Without input the very same configuration comes
@@ -64,6 +68,10 @@ GAP = 0.5
 LOWEST = -20.0
 HIGHEST = 40.0
 
+#: De grootste verschuiving, naar boven of beneden, huisbreed en per zone samen.
+#: The largest shift, up or down, house-wide and per zone together.
+SHIFT_LIMIT = 5.0
+
 _Key = tuple[str, ModeFamily]
 
 
@@ -80,9 +88,22 @@ class Comfort:
     shift: Mapping[ModeFamily, float] = field(default_factory=dict)
     """Huisbrede verschuiving per taak, opgeteld bij elke zone."""
 
+    zone_shift: Mapping[_Key, float] = field(default_factory=dict)
+    """Verschuiving per `(zone_id, taak)`, bovenop de huisbrede; samen hooguit `SHIFT_LIMIT`."""
+
     def is_empty(self) -> bool:
         """Return whether nothing was asked, so the configuration stays as it is."""
-        return not (self.wanted or self.band or any(value != 0 for value in self.shift.values()))
+        return not (
+            self.wanted
+            or self.band
+            or any(value != 0 for value in self.shift.values())
+            or any(value != 0 for value in self.zone_shift.values())
+        )
+
+    def shift_for(self, zone_id: str, family: ModeFamily) -> float:
+        """Return the shift in force for one zone and duty: house and zone, capped together."""
+        total = self.shift.get(family, 0.0) + self.zone_shift.get((zone_id, family), 0.0)
+        return min(max(total, -SHIFT_LIMIT), SHIFT_LIMIT)
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,7 +154,9 @@ def _ask(zone: Zone, family: ModeFamily, comfort: Comfort) -> tuple[float, float
         return None
     key = (zone.zone_id, family)
     wanted = comfort.wanted.get(key, stop_point(settings, family))
-    return wanted + comfort.shift.get(family, 0.0), comfort.band.get(key, settings.hysteresis)
+    return wanted + comfort.shift_for(zone.zone_id, family), comfort.band.get(
+        key, settings.hysteresis
+    )
 
 
 def _heat_ceiling(cool_start: float, cool_stop: float, heat_band: float) -> float:

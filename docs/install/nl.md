@@ -852,6 +852,8 @@ dashboard zet. Wat je in het menu instelt blijft de standaard; wat je hier vraag
   `number.*_dode_band_koelen` zeggen hoever de kamer mag afwijken voordat de taak weer begint.
 - **Voor het hele huis**: `number.*_verschuiving_verwarmen` en `number.*_verschuiving_koelen`
   tellen graden op bij elke zone tegelijk, bovenop de gewenste temperatuur van die zone.
+- **Per zone**: elke zone heeft ook een eigen `Verschuiving verwarmen` en `Verschuiving koelen`, die er
+  bovenop komt. Samen met die van het hele huis is het maximaal ±5 °C: huis +5 en zone +5 geeft +5, niet +10.
 - **Verwarmen en koelen blijven uit elkaar**: vraag je verwarmen hoger dan waar koelen begint, dan kapt de director
   het af net onder het koelpunt, met minstens een halve graad ertussen. De entiteit toont dan `capped_to_celsius` als
   attribuut en het logboek bevat een waarschuwing. Een zone met onbruikbare waarden valt terug op het menu.

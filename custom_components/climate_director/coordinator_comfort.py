@@ -53,7 +53,12 @@ class ComfortMixin(CoordinatorSurface):
         state = self.comfort
         applied = apply_comfort(
             self.base_config,
-            Comfort(wanted=dict(state.wanted), band=dict(state.band), shift=dict(state.shift)),
+            Comfort(
+                wanted=dict(state.wanted),
+                band=dict(state.band),
+                shift=dict(state.shift),
+                zone_shift=dict(state.zone_shift),
+            ),
         )
         self.config = applied.config
         if applied.capped != state.capped:
@@ -104,6 +109,7 @@ class ComfortMixin(CoordinatorSurface):
         state.wanted.clear()
         state.band.clear()
         state.shift.clear()
+        state.zone_shift.clear()
         state.reset_at = None
         self.comfort_changed()
 

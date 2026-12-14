@@ -879,6 +879,12 @@
       "zone_cool_band": {
         "name": "Bande morte refroid."
       },
+      "zone_heat_shift": {
+        "name": "Décalage chauffage"
+      },
+      "zone_cool_shift": {
+        "name": "Décalage refroid."
+      },
       "heat_shift": {
         "name": "Décalage chauffage"
       },

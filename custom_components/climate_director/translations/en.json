@@ -879,6 +879,12 @@
       "zone_cool_band": {
         "name": "Cooling dead band"
       },
+      "zone_heat_shift": {
+        "name": "Heating shift"
+      },
+      "zone_cool_shift": {
+        "name": "Cooling shift"
+      },
       "heat_shift": {
         "name": "Heating shift"
       },

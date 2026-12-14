@@ -37,6 +37,7 @@ from .number_comfort import (
     ComfortResetHoursNumber,
     HouseShiftNumber,
     ZoneBandNumber,
+    ZoneShiftNumber,
     ZoneWantedNumber,
 )
 
@@ -119,6 +120,7 @@ def _comfort_entities(coordinator: ClimateDirectorCoordinator) -> list[NumberEnt
     for zone_id, family in _duties(coordinator.base_config):
         entities.append(ZoneWantedNumber(coordinator, zone_id, family))
         entities.append(ZoneBandNumber(coordinator, zone_id, family))
+        entities.append(ZoneShiftNumber(coordinator, zone_id, family))
     entities.extend(
         HouseShiftNumber(coordinator, family) for family in (ModeFamily.HEAT, ModeFamily.COOL)
     )
@@ -137,7 +139,7 @@ def wanted_entity_keys(config: DirectorConfig) -> set[str]:
         *(
             f"zone_{zone_id}_{family.value}_{kind}"
             for zone_id, family in _duties(config)
-            for kind in ("wanted", "band")
+            for kind in ("wanted", "band", "shift")
         ),
     }
 

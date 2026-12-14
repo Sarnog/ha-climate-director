@@ -848,6 +848,8 @@ on a dashboard. What you set in the menu stays the default; what you ask for her
   before the duty starts again.
 - **For the whole house**: `number.*_heating_shift` and `number.*_cooling_shift` add degrees
   to every zone at once, on top of the wanted temperature of that zone.
+- **Per zone**: every zone also has its own `Heating shift` and `Cooling shift`, added on top. Together with
+  the house-wide one it is at most ±5 °C: house +5 and zone +5 gives +5, not +10.
 - **Heating and cooling stay apart**: ask for heating higher than where cooling starts and the director caps it just
   below the cooling point, with at least half a degree in between. The entity then shows `capped_to_celsius` as an
   attribute and the log carries a warning. A zone whose values are unusable falls back on the menu.

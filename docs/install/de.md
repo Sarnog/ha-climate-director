@@ -860,6 +860,8 @@ Dashboard legst. Was du im Menü einstellst, bleibt die Vorgabe; was du hier ver
   Raum abweichen darf, bevor die Aufgabe neu beginnt.
 - **Für das ganze Haus**: `number.*_verschiebung_heizen` und `number.*_verschiebung_kuhlen`
   addieren Grad bei jeder Zone gleichzeitig, zusätzlich zur Komforttemperatur dieser Zone.
+- **Pro Zone**: Jede Zone hat außerdem eine eigene Verschiebung Heizen und Kühlen, die obendrauf kommt. Zusammen
+  mit der des ganzen Hauses sind es höchstens ±5 °C: Haus +5 und Zone +5 ergibt +5, nicht +10.
 - **Heizen und Kühlen bleiben getrennt**: verlangst du Heizen höher, als Kühlen beginnt, kappt der Director es knapp
   unter dem Kühlpunkt, mit mindestens einem halben Grad Abstand. Die Entität zeigt dann `capped_to_celsius` als
   Attribut, und das Log enthält eine Warnung. Eine Zone mit unbrauchbaren Werten fällt auf das Menü zurück.
