@@ -832,6 +832,9 @@
       },
       "zone_hand_start": {
         "name": "تشغيل {zone} يدويًا"
+      },
+      "comfort_reset": {
+        "name": "إعادة درجات الحرارة المطلوبة"
       }
     },
     "switch": {
@@ -849,6 +852,12 @@
       },
       "opening_bypass": {
         "name": "تخطي {opening}"
+      },
+      "comfort_reset_asleep": {
+        "name": "إعادة درجات الحرارة المطلوبة عندما ينام الجميع"
+      },
+      "comfort_reset_away": {
+        "name": "إعادة درجات الحرارة المطلوبة عندما يغادر الجميع"
       }
     },
     "number": {
@@ -857,6 +866,27 @@
       },
       "precondition_minutes": {
         "name": "مدة التهيئة المسبقة"
+      },
+      "zone_heat_wanted": {
+        "name": "{zone} درجة الحرارة المطلوبة للتدفئة"
+      },
+      "zone_cool_wanted": {
+        "name": "{zone} درجة الحرارة المطلوبة للتبريد"
+      },
+      "zone_heat_band": {
+        "name": "{zone} النطاق الميت للتدفئة"
+      },
+      "zone_cool_band": {
+        "name": "{zone} النطاق الميت للتبريد"
+      },
+      "heat_shift": {
+        "name": "إزاحة التدفئة (المنزل كله)"
+      },
+      "cool_shift": {
+        "name": "إزاحة التبريد (المنزل كله)"
+      },
+      "comfort_reset_hours": {
+        "name": "إعادة درجات الحرارة المطلوبة بعد (ساعات، 0 = أبدًا)"
       }
     },
     "select": {

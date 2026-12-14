@@ -29,6 +29,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
 from . import (
+    coordinator_comfort,
     coordinator_events,
     coordinator_lifecycle,
     coordinator_reporting,
@@ -46,6 +47,7 @@ from .const import (
     STORAGE_VERSION,
 )
 from .coordinator_state import (
+    ComfortState,
     EventsState,
     LifecycleState,
     ReportingState,
@@ -143,9 +145,23 @@ class ClimateDirectorCoordinator(
         self.reporting = ReportingState()
         self.events = EventsState()
         self.lifecycle = LifecycleState()
-        self.config: DirectorConfig = config_from_dict(
+        self.base_config: DirectorConfig = config_from_dict(
             entry.options.get(CONF_INSTALLATION) or entry.data.get(CONF_INSTALLATION) or {}
         )
+        """De opgeslagen configuratie, zoals de gebruiker hem in het menu zette.
+
+        The stored configuration, as the user set it in the menu.
+        """
+        self.config: DirectorConfig = self.base_config
+        """De configuratie waar `decide()` mee werkt: de opgeslagen, met de gewenste
+        temperaturen van de gebruiker erover (`coordinator_comfort.py`). Zonder
+        verzoeken is dit hetzelfde object als `base_config`.
+
+        The configuration `decide()` works with: the stored one, with the user's
+        wanted temperatures on top (`coordinator_comfort.py`). Without requests this
+        is the same object as `base_config`.
+        """
+        self.comfort = ComfortState()
         self._started_at = dt_util.now()
         """Het opstartmoment; openingen die daarvoor al openstonden tellen direct.
 
@@ -341,6 +357,18 @@ class ClimateDirectorCoordinator(
     def async_request_evaluation(self) -> None:
         """Ask for a fresh decision, from a switch or a service call."""
         self.round.debouncer.async_schedule_call()
+
+    def refresh_comfort(self, *args: Any, **kwargs: Any) -> Any:
+        return coordinator_comfort.refresh_comfort(self, *args, **kwargs)
+
+    def comfort_changed(self, *args: Any, **kwargs: Any) -> Any:
+        return coordinator_comfort.comfort_changed(self, *args, **kwargs)
+
+    def reset_comfort(self, *args: Any, **kwargs: Any) -> Any:
+        return coordinator_comfort.reset_comfort(self, *args, **kwargs)
+
+    def expire_comfort(self, *args: Any, **kwargs: Any) -> Any:
+        return coordinator_comfort.expire_comfort(self, *args, **kwargs)
 
     def _calendar_says_holiday(self, *args: Any, **kwargs: Any) -> Any:
         return coordinator_lifecycle.calendar_says_holiday(self, *args, **kwargs)

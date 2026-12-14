@@ -86,6 +86,7 @@ MIXIN_FILES = (
 #:
 #: The parts that receive the coordinator as their first argument.
 PART_FILES = (
+    "coordinator_comfort.py",
     "coordinator_events.py",
     "cost_steering.py",
     "coordinator_lifecycle.py",

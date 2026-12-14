@@ -152,6 +152,7 @@ async def async_evaluate(coordinator: CoordinatorSurface) -> None:
     async with coordinator.round.lock:
         coordinator.drop_lapsed_override_timers()
         world = coordinator.note_house_asleep(coordinator.build_world())
+        coordinator.expire_comfort(world)
         coordinator.remember_families(world)
         world = coordinator.with_heat_pick(coordinator.with_family_history(world))
         world = coordinator.settle_hand_starts(world)

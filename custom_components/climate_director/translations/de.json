@@ -832,6 +832,9 @@
       },
       "zone_hand_start": {
         "name": "{zone} von Hand starten"
+      },
+      "comfort_reset": {
+        "name": "Wunschtemperaturen zurücksetzen"
       }
     },
     "switch": {
@@ -849,6 +852,12 @@
       },
       "opening_bypass": {
         "name": "Überbrückung {opening}"
+      },
+      "comfort_reset_asleep": {
+        "name": "Wunschtemperaturen zurücksetzen, wenn alle schlafen"
+      },
+      "comfort_reset_away": {
+        "name": "Wunschtemperaturen zurücksetzen, wenn alle weg sind"
       }
     },
     "number": {
@@ -857,6 +866,27 @@
       },
       "precondition_minutes": {
         "name": "Vorbereitungsdauer"
+      },
+      "zone_heat_wanted": {
+        "name": "{zone} Wunschtemperatur Heizen"
+      },
+      "zone_cool_wanted": {
+        "name": "{zone} Wunschtemperatur Kühlen"
+      },
+      "zone_heat_band": {
+        "name": "{zone} Totband Heizen"
+      },
+      "zone_cool_band": {
+        "name": "{zone} Totband Kühlen"
+      },
+      "heat_shift": {
+        "name": "Verschiebung Heizen (ganzes Haus)"
+      },
+      "cool_shift": {
+        "name": "Verschiebung Kühlen (ganzes Haus)"
+      },
+      "comfort_reset_hours": {
+        "name": "Wunschtemperaturen zurücksetzen nach (Stunden, 0 = nie)"
       }
     },
     "select": {

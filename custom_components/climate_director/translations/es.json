@@ -832,6 +832,9 @@
       },
       "zone_hand_start": {
         "name": "Iniciar {zone} manualmente"
+      },
+      "comfort_reset": {
+        "name": "Restablecer temperaturas deseadas"
       }
     },
     "switch": {
@@ -849,6 +852,12 @@
       },
       "opening_bypass": {
         "name": "Puenteo {opening}"
+      },
+      "comfort_reset_asleep": {
+        "name": "Restablecer temperaturas deseadas cuando todos duermen"
+      },
+      "comfort_reset_away": {
+        "name": "Restablecer temperaturas deseadas cuando todos se han ido"
       }
     },
     "number": {
@@ -857,6 +866,27 @@
       },
       "precondition_minutes": {
         "name": "Duración del preacondicionamiento"
+      },
+      "zone_heat_wanted": {
+        "name": "{zone} temperatura deseada para calentar"
+      },
+      "zone_cool_wanted": {
+        "name": "{zone} temperatura deseada para enfriar"
+      },
+      "zone_heat_band": {
+        "name": "{zone} banda muerta de calefacción"
+      },
+      "zone_cool_band": {
+        "name": "{zone} banda muerta de refrigeración"
+      },
+      "heat_shift": {
+        "name": "Desplazamiento de calefacción (toda la casa)"
+      },
+      "cool_shift": {
+        "name": "Desplazamiento de refrigeración (toda la casa)"
+      },
+      "comfort_reset_hours": {
+        "name": "Restablecer temperaturas deseadas tras (horas, 0 = nunca)"
       }
     },
     "select": {

@@ -207,6 +207,12 @@ async def async_on_hass_started(coordinator: CoordinatorSurface, _hass: HomeAssi
         await coordinator.async_restore_state()
         coordinator.note_precipitation_now()
         coordinator.note_home_now()
+        # De entiteiten hebben hun bewaarde wensen ingevuld; één keer toepassen
+        # vóór de eerste beslissing.
+        #
+        # The entities have filled in their saved wishes; apply them once before
+        # the first decision.
+        coordinator.refresh_comfort()
         coordinator.lifecycle.restored = True
         coordinator.note_room_presence_now()
         coordinator.async_save_pending_state()

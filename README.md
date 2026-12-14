@@ -66,6 +66,9 @@ Kies je taal voor de volledige, stap-voor-stap handleiding:
 | Español | [Guía de instalación (Español)](docs/install/es.md) |
 | العربية | [دليل التثبيت (العربية)](docs/install/ar.md) |
 
+De gewenste temperatuur snel aanpassen, voor een zone of het hele huis, met een
+dashboardvoorbeeld: [Gewenste temperatuur / Wanted temperature](docs/gewenste-temperatuur.md).
+
 ### Installeren
 
 **Vereist:** Home Assistant **2025.3** of nieuwer — de integratie meldt haar entiteiten

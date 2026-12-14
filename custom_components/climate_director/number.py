@@ -31,8 +31,14 @@ from .const import (
     MIN_PRECONDITION_MINUTES,
 )
 from .coordinator import ClimateDirectorCoordinator, ClimateDirectorEntry
-from .engine import DirectorConfig
+from .engine import DirectorConfig, ModeFamily
 from .entity import ClimateDirectorEntity
+from .number_comfort import (
+    ComfortResetHoursNumber,
+    HouseShiftNumber,
+    ZoneBandNumber,
+    ZoneWantedNumber,
+)
 
 #: Alles komt uit één coordinator; er valt niets te serialiseren.
 #: Everything comes from one coordinator; there is nothing to serialise.
@@ -93,14 +99,46 @@ async def async_setup_entry(
         ZonePriorityNumber(coordinator, zone.zone_id) for zone in coordinator.config.zones
     ]
     entities.append(PreconditionMinutesNumber(coordinator))
+    entities.extend(_comfort_entities(coordinator))
     async_add_entities(entities)
+
+
+def _duties(config: DirectorConfig) -> list[tuple[str, ModeFamily]]:
+    """Return every `(zone_id, duty)` a zone may run, the ones that get comfort entities."""
+    return [
+        (zone.zone_id, family)
+        for zone in config.zones
+        for family in (ModeFamily.HEAT, ModeFamily.COOL)
+        if zone.settings_for(family) is not None
+    ]
+
+
+def _comfort_entities(coordinator: ClimateDirectorCoordinator) -> list[NumberEntity]:
+    """Return the wanted-temperature entities: per zone and duty, house-wide, and the timer."""
+    entities: list[NumberEntity] = []
+    for zone_id, family in _duties(coordinator.base_config):
+        entities.append(ZoneWantedNumber(coordinator, zone_id, family))
+        entities.append(ZoneBandNumber(coordinator, zone_id, family))
+    entities.extend(
+        HouseShiftNumber(coordinator, family) for family in (ModeFamily.HEAT, ModeFamily.COOL)
+    )
+    entities.append(ComfortResetHoursNumber(coordinator))
+    return entities
 
 
 def wanted_entity_keys(config: DirectorConfig) -> set[str]:
     """Return every unique-id key this platform will create for `config`."""
     return {
         "precondition_minutes",
+        "heat_shift",
+        "cool_shift",
+        "comfort_reset_hours",
         *(f"zone_{zone.zone_id}_priority" for zone in config.zones),
+        *(
+            f"zone_{zone_id}_{family.value}_{kind}"
+            for zone_id, family in _duties(config)
+            for kind in ("wanted", "band")
+        ),
     }
 
 

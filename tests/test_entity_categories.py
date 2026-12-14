@@ -33,10 +33,12 @@ EXPECTED: dict[str, dict[str, EntityCategory | None]] = {
     "button": {
         "zone_precondition": None,
         "zone_hand_start": None,
+        "comfort_reset": None,
     },
     "number": {
         "zone_priority": EntityCategory.CONFIG,
         "precondition_minutes": EntityCategory.CONFIG,
+        "comfort_reset_hours": EntityCategory.CONFIG,
     },
     "select": {
         "season": EntityCategory.CONFIG,
@@ -65,6 +67,8 @@ EXPECTED: dict[str, dict[str, EntityCategory | None]] = {
         "guest": None,
         "zone_override": None,
         "opening_bypass": None,
+        "comfort_reset_asleep": EntityCategory.CONFIG,
+        "comfort_reset_away": EntityCategory.CONFIG,
     },
 }
 

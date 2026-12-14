@@ -832,6 +832,9 @@
       },
       "zone_hand_start": {
         "name": "Démarrer {zone} manuellement"
+      },
+      "comfort_reset": {
+        "name": "Réinitialiser les températures souhaitées"
       }
     },
     "switch": {
@@ -849,6 +852,12 @@
       },
       "opening_bypass": {
         "name": "Contournement {opening}"
+      },
+      "comfort_reset_asleep": {
+        "name": "Réinitialiser les températures souhaitées quand tout le monde dort"
+      },
+      "comfort_reset_away": {
+        "name": "Réinitialiser les températures souhaitées quand tout le monde est parti"
       }
     },
     "number": {
@@ -857,6 +866,27 @@
       },
       "precondition_minutes": {
         "name": "Durée de la préparation"
+      },
+      "zone_heat_wanted": {
+        "name": "{zone} température souhaitée en chauffage"
+      },
+      "zone_cool_wanted": {
+        "name": "{zone} température souhaitée en refroidissement"
+      },
+      "zone_heat_band": {
+        "name": "{zone} bande morte du chauffage"
+      },
+      "zone_cool_band": {
+        "name": "{zone} bande morte du refroidissement"
+      },
+      "heat_shift": {
+        "name": "Décalage du chauffage (toute la maison)"
+      },
+      "cool_shift": {
+        "name": "Décalage du refroidissement (toute la maison)"
+      },
+      "comfort_reset_hours": {
+        "name": "Réinitialiser les températures souhaitées après (heures, 0 = jamais)"
       }
     },
     "select": {
