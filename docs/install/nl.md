@@ -763,19 +763,24 @@ Eén device per installatie, met daaronder:
 | `switch.*_overbrugging_<opening>` | aan = deze opening telt nergens meer mee; niet voor zijn eigen zones, en niet voor de huisbrede stop |
 | `number.*_prioriteit_<zone>` | de voorrang van deze zone; ook vanuit een automatisering te wijzigen |
 | `number.*_vooruitduur` | hoe lang één druk op een vooruit-knop duurt |
-| `number.*_<zone>_gewenste_temperatuur_verwarmen` | tot welke temperatuur deze zone verwarmt; aanpunt en setpoint volgen |
-| `number.*_<zone>_gewenste_temperatuur_koelen` | tot welke temperatuur deze zone koelt; aanpunt en setpoint volgen |
-| `number.*_<zone>_dode_band_verwarmen` | hoever de kamer mag zakken voordat het verwarmen weer begint (onder *Configuratie*) |
-| `number.*_<zone>_dode_band_koelen` | hoever de kamer mag oplopen voordat het koelen weer begint (onder *Configuratie*) |
-| `number.*_verschuiving_verwarmen_hele_huis` | graden erbij op de gewenste verwarmtemperatuur van alle zones tegelijk; +2 bij visite |
-| `number.*_verschuiving_koelen_hele_huis` | graden erbij op de gewenste koeltemperatuur van alle zones tegelijk |
-| `number.*_gewenste_temperaturen_terugzetten_na_uur_0_nooit` | na zoveel uur valt alles wat hier gevraagd is terug op het menu; 0 = nooit |
-| `switch.*_gewenste_temperaturen_terugzetten_als_iedereen_slaapt` | laat alles wat hier gevraagd is vervallen zodra het huis gaat slapen |
-| `switch.*_gewenste_temperaturen_terugzetten_als_iedereen_weg_is` | laat alles wat hier gevraagd is vervallen zodra iedereen weg is |
-| `button.*_gewenste_temperaturen_terugzetten` | zet alle gewenste temperaturen in één keer terug op wat het menu zegt |
+| `number.*_gewenst_verwarmen` | tot welke temperatuur deze zone verwarmt; aanpunt en setpoint volgen |
+| `number.*_gewenst_koelen` | tot welke temperatuur deze zone koelt; aanpunt en setpoint volgen |
+| `number.*_dode_band_verwarmen` | hoever de kamer mag zakken voordat het verwarmen weer begint (onder *Configuratie*) |
+| `number.*_dode_band_koelen` | hoever de kamer mag oplopen voordat het koelen weer begint (onder *Configuratie*) |
+| `number.*_verschuiving_verwarmen` | graden erbij op de gewenste verwarmtemperatuur van alle zones tegelijk; +2 bij visite |
+| `number.*_verschuiving_koelen` | graden erbij op de gewenste koeltemperatuur van alle zones tegelijk |
+| `number.*_terugzetten_na_uren` | na zoveel uur valt alles wat hier gevraagd is terug op het menu; 0 = nooit |
+| `switch.*_terugzetten_bij_slapen` | laat alles wat hier gevraagd is vervallen zodra het huis gaat slapen |
+| `switch.*_terugzetten_bij_weg` | laat alles wat hier gevraagd is vervallen zodra iedereen weg is |
+| `button.*_nu_terugzetten` | zet alle gewenste temperaturen in één keer terug op wat het menu zegt |
 | `button.*_<zone>_vooruit` | laat deze zone vooruit verwarmen of koelen |
 | `button.*_<zone>_met_de_hand_starten` | start deze zone met de hand door het wachten op slaper, opsta-rem of stiltevenster heen |
 | `select.*_seizoen` | zet het seizoen met de hand op Automatisch, Zomer of Winter; de keuze overleeft een herstart |
+
+De zone-entiteiten staan onder het apparaat van de zone (bijvoorbeeld *Zolder*), de huisbrede onder het apparaat
+van de installatie. Hierboven staan de ID-patronen; het entiteit-ID volgt de naam, dus bij een zone staat de
+zonenaam ervoor (bijvoorbeeld `number.zolder_gewenst_koelen`). Bestaande installaties houden hun oude entiteit-
+ID's.
 
 De namen van deze entiteiten worden vertaald, en Home Assistant leidt de
 entiteit-ID van de naam af. Staat je Home Assistant in een andere taal, dan
@@ -841,19 +846,19 @@ De instellingen van een zone kennen per taak drie getallen: het setpoint, het aa
 in het menu aanpassen is veel werk als er visite komt, dus biedt de director ze ook aan als entiteiten die je op een
 dashboard zet. Wat je in het menu instelt blijft de standaard; wat je hier vraagt komt daar bovenop.
 
-- **Per zone en taak**: `number.*_<zone>_gewenste_temperatuur_verwarmen` en
-  `number.*_<zone>_gewenste_temperatuur_koelen` zijn de temperatuur waartoe de zone verwarmt of koelt. Aanpunt en
-  setpoint volgen, zodat de getallen op elkaar aansluiten. `number.*_<zone>_dode_band_verwarmen` en
-  `number.*_<zone>_dode_band_koelen` zeggen hoever de kamer mag afwijken voordat de taak weer begint.
-- **Voor het hele huis**: `number.*_verschuiving_verwarmen_hele_huis` en `number.*_verschuiving_koelen_hele_huis`
+- **Per zone en taak**: `number.*_gewenst_verwarmen` en
+  `number.*_gewenst_koelen` zijn de temperatuur waartoe de zone verwarmt of koelt. Aanpunt en
+  setpoint volgen, zodat de getallen op elkaar aansluiten. `number.*_dode_band_verwarmen` en
+  `number.*_dode_band_koelen` zeggen hoever de kamer mag afwijken voordat de taak weer begint.
+- **Voor het hele huis**: `number.*_verschuiving_verwarmen` en `number.*_verschuiving_koelen`
   tellen graden op bij elke zone tegelijk, bovenop de gewenste temperatuur van die zone.
 - **Verwarmen en koelen blijven uit elkaar**: vraag je verwarmen hoger dan waar koelen begint, dan kapt de director
   het af net onder het koelpunt, met minstens een halve graad ertussen. De entiteit toont dan `capped_to_celsius` als
   attribuut en het logboek bevat een waarschuwing. Een zone met onbruikbare waarden valt terug op het menu.
-- **Terugvallen**: `number.*_gewenste_temperaturen_terugzetten_na_uur_0_nooit` telt vanaf de laatste wijziging, en 0
-  betekent nooit. `switch.*_gewenste_temperaturen_terugzetten_als_iedereen_slaapt` en
-  `switch.*_gewenste_temperaturen_terugzetten_als_iedereen_weg_is` zijn optioneel, en
-  `button.*_gewenste_temperaturen_terugzetten` doet het met de hand. Zonder deze blijven de waarden staan tot je ze
+- **Terugvallen**: `number.*_terugzetten_na_uren` telt vanaf de laatste wijziging, en 0
+  betekent nooit. `switch.*_terugzetten_bij_slapen` en
+  `switch.*_terugzetten_bij_weg` zijn optioneel, en
+  `button.*_nu_terugzetten` doet het met de hand. Zonder deze blijven de waarden staan tot je ze
   zelf verandert; ze overleven ook een herstart.
 
 Een dashboardvoorbeeld staat in [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).

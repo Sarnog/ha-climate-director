@@ -158,7 +158,9 @@
   "custom_components/climate_director/",
   "custom_components/climate_director/brand/",
   "custom_components/climate_director/engine/",
-  "custom_components/climate_director/translations/"
+  "custom_components/climate_director/translations/",
+  "script/",
+  "tests/live_fixtures.py"
  ],
  "tests/test_command_not_taking.py": [
   "custom_components/",
@@ -532,6 +534,7 @@
   "custom_components/climate_director/engine/serialise.py",
   "custom_components/climate_director/engine/table_storage.py",
   "custom_components/climate_director/schema_fields.py",
+  "custom_components/climate_director/schema_numbers.py",
   "custom_components/climate_director/units.py"
  ],
  "tests/test_flow_branches.py": [

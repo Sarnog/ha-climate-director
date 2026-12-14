@@ -35,7 +35,7 @@ from homeassistant.util import dt as dt_util
 from .coordinator import ClimateDirectorCoordinator
 from .engine import ModeFamily
 from .engine.comfort import GAP, stop_point
-from .entity import ClimateDirectorEntity
+from .entity import ClimateDirectorEntity, zone_device_info
 
 #: Waar de gewenste temperatuur tussen mag liggen; ruimer dan wat een huis nodig heeft.
 #: Between which values the wanted temperature may lie; wider than a house needs.
@@ -107,7 +107,11 @@ class _ZoneComfortNumber(ClimateDirectorEntity, NumberEntity, RestoreEntity):
         settings = zone.settings_for(self._family) if zone else None
         assert settings is not None  # noqa: S101 - only created for a duty the zone has
         self._settings = settings
-        self._attr_translation_placeholders = {"zone": zone.name if zone else zone_id}
+        # De zone is een apparaat; de entiteitsnaam blijft kort ("Gewenst verwarmen").
+        # The zone is a device; the entity name stays short ("Wanted heating").
+        self._attr_device_info = zone_device_info(
+            coordinator, zone_id, zone.name if zone else zone_id
+        )
 
     def _handle_coordinator_update(self) -> None:
         """Follow the coordinator: a reset or a cap changes what this entity shows."""
@@ -120,7 +124,6 @@ class ZoneWantedNumber(_ZoneComfortNumber):
     The temperature a zone heats or cools to.
     """
 
-    _attr_icon = "mdi:thermometer"
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_step = 0.5
@@ -133,6 +136,9 @@ class ZoneWantedNumber(_ZoneComfortNumber):
         self._family = family
         super().__init__(coordinator, zone_id, "wanted")
         self._attr_translation_key = f"zone_{family.value}_wanted"
+        # Vuur voor verwarmen, sneeuwvlok voor koelen: de twee rijen zijn zo te onderscheiden.
+        # A flame for heating, a snowflake for cooling: the two rows tell apart at a glance.
+        self._attr_icon = "mdi:fire" if family is ModeFamily.HEAT else "mdi:snowflake"
         self._configured = stop_point(self._settings, family)
 
     async def async_added_to_hass(self) -> None:

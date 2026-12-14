@@ -286,11 +286,46 @@ class TestSettingUp:
 
         registry = device_registry.async_get(home.hass)
         devices = [
-            item for item in registry.devices.values() if home.entry.entry_id in item.config_entries
+            item
+            for item in registry.devices.values()
+            if home.entry.entry_id in item.config_entries and item.via_device_id is None
         ]
         assert len(devices) == 1
         assert devices[0].sw_version
         assert devices[0].manufacturer == "Sarnog"
+
+    async def test_every_zone_has_its_own_device_under_the_installation(
+        self, home: LiveHome
+    ) -> None:
+        from homeassistant.helpers import device_registry
+
+        registry = device_registry.async_get(home.hass)
+        zone_devices = {
+            item.name
+            for item in registry.devices.values()
+            if home.entry.entry_id in item.config_entries and item.via_device_id is not None
+        }
+        assert zone_devices == {zone.name for zone in home.coordinator.config.zones}
+
+    async def test_the_device_of_a_removed_zone_is_cleaned_up(self, home: LiveHome) -> None:
+        from homeassistant.helpers import device_registry
+
+        from custom_components.climate_director import _async_remove_stale_entities
+        from custom_components.climate_director.const import DOMAIN
+        from custom_components.climate_director.entity import zone_device_id
+
+        registry = device_registry.async_get(home.hass)
+        entry_id = home.entry.entry_id
+        orphan = registry.async_get_or_create(
+            config_entry_id=entry_id,
+            identifiers={zone_device_id(entry_id, "verdwenen")},
+            name="Verdwenen",
+        )
+        _async_remove_stale_entities(home.hass, home.entry)
+        assert registry.async_get(orphan.id) is None
+        live = registry.async_get_device(identifiers={zone_device_id(entry_id, "woonkamer")})
+        assert live is not None
+        assert next(iter(live.identifiers))[0] == DOMAIN
 
     async def test_unloading_takes_the_entities_away(self, home: LiveHome) -> None:
         entity_id = home.by_key("last_decision")
