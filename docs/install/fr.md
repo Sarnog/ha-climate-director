@@ -99,7 +99,16 @@ Assistant ne le convertit pas lui-même.
 ajoute ses entités via `AddConfigEntryEntitiesCallback`, une API disponible
 depuis 2025.3.
 
-**Via HACS** (recommandé) :
+**Via le Marketplace** (Home Assistant 2026.11 ou plus récent, recommandé) :
+
+1. Allez dans **Paramètres → Marketplace**.
+2. Choisissez **Add from link** en haut à droite.
+3. Saisissez `Sarnog/ha-climate-director` et choisissez **Add**. La première
+   fois, le Marketplace demande de connecter GitHub ; c'est nécessaire pour les
+   dépôts personnalisés. S'il demande le type, choisissez **Integration**.
+4. Ouvrez le dépôt, installez **Climate Director**, puis redémarrez Home Assistant.
+
+**Via HACS** (Home Assistant antérieur à 2026.11) :
 
 1. Ouvrez HACS.
 2. Allez sur les trois points en haut à droite et choisissez **Dépôts
@@ -983,8 +992,9 @@ accepte.
 
 **Ce qu'il vous faut.** Les exemples ci-dessous utilisent la carte personnalisée
 **Simple Timer Card** (<https://github.com/eyalgal/simple-timer-card>), qui se
-trouve dans le magasin HACS habituel : HACS → Frontend → cherchez « Simple
-Timer Card » → Télécharger → puis rafraîchissez la page. À la main aussi :
+trouve dans le Marketplace : Paramètres → Marketplace → cherchez « Simple
+Timer Card » → Installer → puis rafraîchissez la page (avant 2026.11 : HACS →
+Frontend → chercher → Télécharger). À la main aussi :
 placez `simple-timer-card.js` de la dernière version dans `config/www` et ajoutez
 `/local/simple-timer-card.js` comme ressource du tableau de bord de type
 `module`. L'intégration fonctionne aussi sans cette carte — le capteur d'heure de

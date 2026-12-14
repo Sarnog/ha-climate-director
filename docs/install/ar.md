@@ -95,7 +95,16 @@
 كياناته عبر `AddConfigEntryEntitiesCallback`، وهي واجهة برمجية متاحة منذ
 2025.3.
 
-**عبر HACS** (موصى به):
+**عبر Marketplace** (Home Assistant 2026.11 أو أحدث، موصى به):
+
+1. اذهب إلى **الإعدادات ← Marketplace**.
+2. اختر **Add from link** أعلى اليمين.
+3. أدخل `Sarnog/ha-climate-director` واختر **Add**. في المرة الأولى يطلب
+   Marketplace ربط GitHub، وهذا لازم للمستودعات المخصصة. وإن سأل عن النوع فاختر
+   **Integration**.
+4. افتح المستودع وثبّت **Climate Director** ثم أعد تشغيل Home Assistant.
+
+**عبر HACS** (Home Assistant أقدم من 2026.11):
 
 1. افتح HACS.
 2. اذهب إلى النقاط الثلاث أعلى اليمين واختر **مستودعات مخصصة**.
@@ -883,9 +892,10 @@ data:
 ## متابعة تجاوز بمدة على لوحة التحكم
 
 **ما تحتاجه.** تستعمل الأمثلة أدناه البطاقة المخصّصة **Simple Timer Card**
-(<https://github.com/eyalgal/simple-timer-card>)، وهي في متجر HACS العادي:
-HACS ← الواجهة الأمامية (Frontend) ← ابحث عن «Simple Timer Card» ← تنزيل ← ثم
-أعد تحميل الصفحة. ويدويًا أيضًا: ضع `simple-timer-card.js` من أحدث إصدار في
+(<https://github.com/eyalgal/simple-timer-card>)، وهي في Marketplace:
+الإعدادات ← Marketplace ← ابحث عن «Simple Timer Card» ← تثبيت ← ثم
+أعد تحميل الصفحة (قبل 2026.11: HACS ← Frontend ← ابحث ← تنزيل). ويدويًا أيضًا:
+ضع `simple-timer-card.js` من أحدث إصدار في
 `config/www` وأضف `/local/simple-timer-card.js` كمصدر للوحة التحكم من النوع
 `module`. والتكامل يعمل أيضًا بدون هذه البطاقة — فمستشعر وقت الانتهاء موجود في
 كل الأحوال؛ والبطاقة للوحة التحكم فقط.

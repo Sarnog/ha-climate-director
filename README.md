@@ -79,8 +79,17 @@ versie laadt ze niet.
 engine rekent intern in graden Celsius; de koppelingslaag rekent metingen en
 setpoints om naar de eenheid die je in Home Assistant hebt ingesteld.
 
-Zolang Climate Director nog niet in de standaard HACS-winkel staat, voeg je deze
-repository toe als **custom repository**:
+Zolang Climate Director nog niet in de standaardcatalogus staat, voeg je deze
+repository toe als eigen repository.
+
+**Via de Marketplace** (Home Assistant 2026.11 of nieuwer):
+
+1. Ga naar **Instellingen → Marketplace** en kies rechtsboven **Add from link**.
+2. Vul `Sarnog/ha-climate-director` in en kies **Add**. De eerste keer vraagt de
+   Marketplace om GitHub te koppelen. Vraagt hij om het type, kies **Integration**.
+3. Open de repository, installeer **Climate Director** en herstart Home Assistant.
+
+**Via HACS** (Home Assistant ouder dan 2026.11):
 
 1. HACS → drie puntjes → **Aangepaste repositories**.
 2. Voeg deze URL toe, categorie **Integratie**:
@@ -91,7 +100,7 @@ repository toe als **custom repository**:
 
 3. Installeer **Climate Director** en herstart Home Assistant.
 
-Open de integratie in HACS:
+Open de integratie in de Marketplace (of HACS):
 
 [![Open je Home Assistant en open deze repository in de Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&repository=ha-climate-director&category=integration)
 
@@ -198,8 +207,17 @@ version it does not load.
 works in degrees Celsius internally; the binding layer converts readings and
 setpoints into the unit you configured in Home Assistant.
 
-As long as Climate Director is not yet in the default HACS store, add this
-repository as a **custom repository**:
+As long as Climate Director is not yet in the default catalogue, add this
+repository as a custom repository.
+
+**Through the Marketplace** (Home Assistant 2026.11 or newer):
+
+1. Go to **Settings → Marketplace** and select **Add from link** in the top right.
+2. Enter `Sarnog/ha-climate-director` and select **Add**. The first time, the
+   Marketplace asks you to connect GitHub. If it asks for the type, choose **Integration**.
+3. Open the repository, install **Climate Director**, and restart Home Assistant.
+
+**Through HACS** (Home Assistant older than 2026.11):
 
 1. HACS → three dots → **Custom repositories**.
 2. Add this URL, category **Integration**:
@@ -210,7 +228,7 @@ repository as a **custom repository**:
 
 3. Install **Climate Director** and restart Home Assistant.
 
-Open the integration in HACS:
+Open the integration in the Marketplace (or HACS):
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&repository=ha-climate-director&category=integration)
 
