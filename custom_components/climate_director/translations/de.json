@@ -834,7 +834,7 @@
         "name": "{zone} von Hand starten"
       },
       "comfort_reset": {
-        "name": "Komforttemperaturen zurücksetzen"
+        "name": "Jetzt zurücksetzen"
       }
     },
     "switch": {
@@ -854,10 +854,10 @@
         "name": "Überbrückung {opening}"
       },
       "comfort_reset_asleep": {
-        "name": "Komforttemperaturen zurücksetzen, wenn alle schlafen"
+        "name": "Zurücksetzen bei Schlaf"
       },
       "comfort_reset_away": {
-        "name": "Komforttemperaturen zurücksetzen, wenn alle weg sind"
+        "name": "Zurücksetzen bei Abwesenheit"
       }
     },
     "number": {
@@ -868,25 +868,25 @@
         "name": "Vorbereitungsdauer"
       },
       "zone_heat_wanted": {
-        "name": "{zone} Komforttemperatur Heizen"
+        "name": "Komfort Heizen"
       },
       "zone_cool_wanted": {
-        "name": "{zone} Komforttemperatur Kühlen"
+        "name": "Komfort Kühlen"
       },
       "zone_heat_band": {
-        "name": "{zone} Totzone Heizen"
+        "name": "Totzone Heizen"
       },
       "zone_cool_band": {
-        "name": "{zone} Totzone Kühlen"
+        "name": "Totzone Kühlen"
       },
       "heat_shift": {
-        "name": "Verschiebung Heizen (ganzes Haus)"
+        "name": "Verschiebung Heizen"
       },
       "cool_shift": {
-        "name": "Verschiebung Kühlen (ganzes Haus)"
+        "name": "Verschiebung Kühlen"
       },
       "comfort_reset_hours": {
-        "name": "Komforttemperaturen zurücksetzen nach (Stunden, 0 = nie)"
+        "name": "Zurücksetzen nach (Std.)"
       }
     },
     "select": {

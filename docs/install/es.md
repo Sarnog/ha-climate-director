@@ -773,19 +773,24 @@ Un dispositivo por instalación, con debajo:
 | `switch.*_puenteo_<opening>` | activado = esta abertura ya no cuenta en ninguna parte; ni para sus propias zonas, ni para la parada global |
 | `number.*_prioridad_<zone>` | la precedencia de esta zona; también configurable desde una automatización |
 | `number.*_duracion_del_preacondicionamiento` | cuánto dura una pulsación de un botón de preacondicionamiento |
-| `number.*_<zone>_temperatura_deseada_para_calentar` | hasta qué temperatura calienta esta zona; su punto de arranque y su consigna la siguen |
-| `number.*_<zone>_temperatura_deseada_para_enfriar` | hasta qué temperatura enfría esta zona; su punto de arranque y su consigna la siguen |
-| `number.*_<zone>_banda_muerta_de_calefaccion` | cuánto puede bajar la habitación antes de que vuelva a empezar la calefacción (en *Configuración*) |
-| `number.*_<zone>_banda_muerta_de_refrigeracion` | cuánto puede subir la habitación antes de que vuelva a empezar la refrigeración (en *Configuración*) |
-| `number.*_desplazamiento_de_calefaccion_toda_la_casa` | grados que se suman a la temperatura deseada de calefacción de todas las zonas a la vez; +2 con visitas |
-| `number.*_desplazamiento_de_refrigeracion_toda_la_casa` | grados que se suman a la temperatura deseada de refrigeración de todas las zonas a la vez |
-| `number.*_restablecer_temperaturas_deseadas_tras_horas_0_nunca` | pasadas estas horas todo lo pedido aquí vuelve a lo que dice el menú; 0 = nunca |
-| `switch.*_restablecer_temperaturas_deseadas_cuando_todos_duermen` | deja caducar todo lo pedido aquí en cuanto la casa se va a dormir |
-| `switch.*_restablecer_temperaturas_deseadas_cuando_todos_se_han_ido` | deja caducar todo lo pedido aquí en cuanto todos se han ido |
-| `button.*_restablecer_temperaturas_deseadas` | devuelve de golpe todas las temperaturas deseadas a lo que dice el menú |
+| `number.*_deseada_calefaccion` | hasta qué temperatura calienta esta zona; su punto de arranque y su consigna la siguen |
+| `number.*_deseada_refrigeracion` | hasta qué temperatura enfría esta zona; su punto de arranque y su consigna la siguen |
+| `number.*_banda_muerta_calefaccion` | cuánto puede bajar la habitación antes de que vuelva a empezar la calefacción (en *Configuración*) |
+| `number.*_banda_muerta_refriger` | cuánto puede subir la habitación antes de que vuelva a empezar la refrigeración (en *Configuración*) |
+| `number.*_desplaz_calefaccion` | grados que se suman a la temperatura deseada de calefacción de todas las zonas a la vez; +2 con visitas |
+| `number.*_desplaz_refriger` | grados que se suman a la temperatura deseada de refrigeración de todas las zonas a la vez |
+| `number.*_restablecer_tras_horas` | pasadas estas horas todo lo pedido aquí vuelve a lo que dice el menú; 0 = nunca |
+| `switch.*_restablecer_al_dormir` | deja caducar todo lo pedido aquí en cuanto la casa se va a dormir |
+| `switch.*_restablecer_si_ausentes` | deja caducar todo lo pedido aquí en cuanto todos se han ido |
+| `button.*_restablecer_ya` | devuelve de golpe todas las temperaturas deseadas a lo que dice el menú |
 | `button.*_preacondicionar_<zone>` | preacondiciona esta zona |
 | `button.*_iniciar_<zone>_manualmente` | inicia esta zona a mano a través de la espera de quien duerme, el freno de madrugar o la franja de silencio |
 | `select.*_estacion` | pone la estación a mano en Automático, Verano o Invierno; la elección sobrevive a un reinicio |
+
+Las entidades de zona cuelgan del dispositivo de la zona (por ejemplo *Desván*), las de toda la casa del
+dispositivo de la instalación. Arriba figuran los patrones de id; el id de entidad sigue el nombre, así que en
+una zona va primero el nombre de la zona (por ejemplo `number.desvan_deseada_refrigeracion`). Las instalaciones
+existentes conservan sus ids antiguos.
 
 Los nombres de estas entidades están traducidos, y Home Assistant deduce el id
 de entidad del nombre. Si tu Home Assistant está en otro idioma, allí se llaman
@@ -851,22 +856,22 @@ Los ajustes de una zona tienen tres números por tarea: la consigna, el punto de
 uno a uno en el menú da mucho trabajo cuando llegan visitas, así que el director también los ofrece como entidades que
 puedes poner en un panel. Lo que ajustas en el menú sigue siendo el valor por defecto; lo que pides aquí va encima.
 
-- **Por zona y tarea**: `number.*_<zone>_temperatura_deseada_para_calentar` y
-  `number.*_<zone>_temperatura_deseada_para_enfriar` son la temperatura hasta la que la zona calienta o enfría. El
+- **Por zona y tarea**: `number.*_deseada_calefaccion` y
+  `number.*_deseada_refrigeracion` son la temperatura hasta la que la zona calienta o enfría. El
   punto de arranque y la consigna la siguen, así que los números encajan entre sí.
-  `number.*_<zone>_banda_muerta_de_calefaccion` y `number.*_<zone>_banda_muerta_de_refrigeracion` dicen cuánto puede
+  `number.*_banda_muerta_calefaccion` y `number.*_banda_muerta_refriger` dicen cuánto puede
   desviarse la habitación antes de que la tarea vuelva a empezar.
-- **Para toda la casa**: `number.*_desplazamiento_de_calefaccion_toda_la_casa` y
-  `number.*_desplazamiento_de_refrigeracion_toda_la_casa` suman grados a todas las zonas a la vez, encima de la
+- **Para toda la casa**: `number.*_desplaz_calefaccion` y
+  `number.*_desplaz_refriger` suman grados a todas las zonas a la vez, encima de la
   temperatura deseada de cada zona.
 - **Calentar y enfriar siguen separados**: si pides una calefacción más alta que el punto donde empieza la
   refrigeración, el director la recorta justo por debajo, con al menos medio grado de margen. La entidad muestra
   entonces `capped_to_celsius` como atributo y el registro lleva un aviso. Una zona con valores inutilizables vuelve a
   lo que dice el menú.
-- **Volver atrás**: `number.*_restablecer_temperaturas_deseadas_tras_horas_0_nunca` cuenta desde el último cambio, y 0
-  significa nunca. `switch.*_restablecer_temperaturas_deseadas_cuando_todos_duermen` y
-  `switch.*_restablecer_temperaturas_deseadas_cuando_todos_se_han_ido` son opcionales, y
-  `button.*_restablecer_temperaturas_deseadas` lo hace a mano. Sin ellos los valores se quedan hasta que los cambies
+- **Volver atrás**: `number.*_restablecer_tras_horas` cuenta desde el último cambio, y 0
+  significa nunca. `switch.*_restablecer_al_dormir` y
+  `switch.*_restablecer_si_ausentes` son opcionales, y
+  `button.*_restablecer_ya` lo hace a mano. Sin ellos los valores se quedan hasta que los cambies
   tú; también sobreviven a un reinicio.
 
 Hay un ejemplo de panel en [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).

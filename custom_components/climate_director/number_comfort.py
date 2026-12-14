@@ -35,7 +35,7 @@ from homeassistant.util import dt as dt_util
 from .coordinator import ClimateDirectorCoordinator
 from .engine import ModeFamily
 from .engine.comfort import GAP, stop_point
-from .entity import ClimateDirectorEntity
+from .entity import ClimateDirectorEntity, zone_device_info
 
 #: Waar de gewenste temperatuur tussen mag liggen; ruimer dan wat een huis nodig heeft.
 #: Between which values the wanted temperature may lie; wider than a house needs.
@@ -107,7 +107,11 @@ class _ZoneComfortNumber(ClimateDirectorEntity, NumberEntity, RestoreEntity):
         settings = zone.settings_for(self._family) if zone else None
         assert settings is not None  # noqa: S101 - only created for a duty the zone has
         self._settings = settings
-        self._attr_translation_placeholders = {"zone": zone.name if zone else zone_id}
+        # De zone is een apparaat; de entiteitsnaam blijft kort ("Gewenst verwarmen").
+        # The zone is a device; the entity name stays short ("Wanted heating").
+        self._attr_device_info = zone_device_info(
+            coordinator, zone_id, zone.name if zone else zone_id
+        )
 
     def _handle_coordinator_update(self) -> None:
         """Follow the coordinator: a reset or a cap changes what this entity shows."""

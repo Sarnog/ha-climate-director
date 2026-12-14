@@ -834,7 +834,7 @@
         "name": "{zone} met de hand starten"
       },
       "comfort_reset": {
-        "name": "Gewenste temperaturen terugzetten"
+        "name": "Nu terugzetten"
       }
     },
     "switch": {
@@ -854,10 +854,10 @@
         "name": "Overbrugging {opening}"
       },
       "comfort_reset_asleep": {
-        "name": "Gewenste temperaturen terugzetten als iedereen slaapt"
+        "name": "Terugzetten bij slapen"
       },
       "comfort_reset_away": {
-        "name": "Gewenste temperaturen terugzetten als iedereen weg is"
+        "name": "Terugzetten bij weg"
       }
     },
     "number": {
@@ -868,25 +868,25 @@
         "name": "Vooruitduur"
       },
       "zone_heat_wanted": {
-        "name": "{zone} gewenste temperatuur verwarmen"
+        "name": "Gewenst verwarmen"
       },
       "zone_cool_wanted": {
-        "name": "{zone} gewenste temperatuur koelen"
+        "name": "Gewenst koelen"
       },
       "zone_heat_band": {
-        "name": "{zone} dode band verwarmen"
+        "name": "Dode band verwarmen"
       },
       "zone_cool_band": {
-        "name": "{zone} dode band koelen"
+        "name": "Dode band koelen"
       },
       "heat_shift": {
-        "name": "Verschuiving verwarmen (hele huis)"
+        "name": "Verschuiving verwarmen"
       },
       "cool_shift": {
-        "name": "Verschuiving koelen (hele huis)"
+        "name": "Verschuiving koelen"
       },
       "comfort_reset_hours": {
-        "name": "Gewenste temperaturen terugzetten na (uur, 0 = nooit)"
+        "name": "Terugzetten na (uren)"
       }
     },
     "select": {

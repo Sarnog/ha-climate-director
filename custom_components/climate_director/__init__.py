@@ -16,6 +16,7 @@ from __future__ import annotations
 import logging
 
 from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
@@ -52,6 +53,7 @@ from .const import (
 )
 from .coordinator import ClimateDirectorCoordinator, ClimateDirectorEntry, storage_key
 from .engine import DirectorConfig
+from .entity import zone_device_id
 from .services import async_register_services
 
 _LOGGER = logging.getLogger(__name__)
@@ -187,6 +189,19 @@ def _async_remove_stale_entities(hass: HomeAssistant, entry: ClimateDirectorEntr
             and entity.unique_id[len(prefix) :] not in wanted
         ):
             registry.async_remove(entity.entity_id)
+    # Een zone die verdwijnt laat een leeg zone-apparaat achter; ook dat ruimen we op.
+    # A zone that disappears leaves an empty zone device behind; that goes too.
+    devices = dr.async_get(hass)
+    live = {
+        zone_device_id(entry.entry_id, zone.zone_id) for zone in entry.runtime_data.config.zones
+    }
+    zone_prefix = f"{entry.entry_id}_zone_"
+    for device in dr.async_entries_for_config_entry(devices, entry.entry_id):
+        zone_ids = {
+            identifier for identifier in device.identifiers if identifier[1].startswith(zone_prefix)
+        }
+        if zone_ids and not zone_ids & live:
+            devices.async_remove_device(device.id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ClimateDirectorEntry) -> bool:
