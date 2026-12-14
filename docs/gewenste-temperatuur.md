@@ -34,7 +34,7 @@ een onleesbare waarde) valt voor die zone terug op het menu.
 ## Voorbeeld voor je dashboard
 
 Op een `entities`-kaart toont Home Assistant de volledige naam (apparaat plus entiteit). Geef daarom elke regel een
-korte `name`. Zet **per zone alle entiteiten** erop die je wilt zien: een zone die je niet noemt, staat er niet. Zoek
+korte `name`. De regels hebben eigen icoontjes: een vlam voor gewenst verwarmen, een sneeuwvlok voor gewenst koelen. Zet **per zone alle entiteiten** erop die je wilt zien: een zone die je niet noemt, staat er niet. Zoek
 de entiteit-ID's op via *Instellingen → Apparaten en services → Entiteiten* en vervang ze hieronder. Nieuwe
 installaties krijgen ID's als `number.zolder_gewenst_koelen`; bestaande installaties houden hun oude ID's, zoals
 `number.climate_director_zolder_gewenste_temperatuur_koelen`.
@@ -111,7 +111,7 @@ value, for instance) falls back on the menu for that zone.
 
 ## Example for your dashboard
 
-On an `entities` card Home Assistant shows the full name (device plus entity), so give every row a short `name`. Add
+On an `entities` card Home Assistant shows the full name (device plus entity), so give every row a short `name`. The rows have their own icons: a flame for wanted heating, a snowflake for wanted cooling. Add
 **every entity you want to see for each zone**: a zone you leave out is not on the card. Look the entity ids up under
 *Settings → Devices & services → Entities* and replace them below. New installations get ids like
 `number.attic_wanted_cooling`; existing installations keep their old ids, such as

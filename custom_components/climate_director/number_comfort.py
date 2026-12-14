@@ -124,7 +124,6 @@ class ZoneWantedNumber(_ZoneComfortNumber):
     The temperature a zone heats or cools to.
     """
 
-    _attr_icon = "mdi:thermometer"
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_step = 0.5
@@ -137,6 +136,9 @@ class ZoneWantedNumber(_ZoneComfortNumber):
         self._family = family
         super().__init__(coordinator, zone_id, "wanted")
         self._attr_translation_key = f"zone_{family.value}_wanted"
+        # Vuur voor verwarmen, sneeuwvlok voor koelen: de twee rijen zijn zo te onderscheiden.
+        # A flame for heating, a snowflake for cooling: the two rows tell apart at a glance.
+        self._attr_icon = "mdi:fire" if family is ModeFamily.HEAT else "mdi:snowflake"
         self._configured = stop_point(self._settings, family)
 
     async def async_added_to_hass(self) -> None:

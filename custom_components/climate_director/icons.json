@@ -41,10 +41,10 @@
         "default": "mdi:timer-outline"
       },
       "zone_heat_wanted": {
-        "default": "mdi:thermometer"
+        "default": "mdi:fire"
       },
       "zone_cool_wanted": {
-        "default": "mdi:thermometer"
+        "default": "mdi:snowflake"
       },
       "zone_heat_band": {
         "default": "mdi:arrow-expand-vertical"
