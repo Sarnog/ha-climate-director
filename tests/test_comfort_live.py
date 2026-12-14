@@ -20,6 +20,9 @@ from custom_components.climate_director.number_comfort import (
     ATTR_CAPPED_TO,
     ATTR_EFFECTIVE,
     ATTR_UNTIL,
+    WANTED_MAX,
+    WANTED_MIN,
+    ZoneWantedNumber,
     _float,
     resolve_restored,
 )
@@ -38,6 +41,20 @@ async def set_number(home: LiveHome, key: str, value: float) -> None:
 def heating_stop(home: LiveHome, zone_id: str = "woonkamer") -> float:
     zone = home.coordinator.config.zone(zone_id)
     return stop_point(zone.heat, HEAT)
+
+
+class TestTheRangeOfTheWantedTemperature:
+    """The range always contains the menu value, so a request can be cleared again."""
+
+    @pytest.mark.parametrize(
+        ("configured", "low", "high"),
+        [(21.0, WANTED_MIN, WANTED_MAX), (-3.0, -3.0, WANTED_MAX), (38.0, WANTED_MIN, 38.0)],
+    )
+    def test_range_includes_configured(self, configured: float, low: float, high: float) -> None:
+        entity = object.__new__(ZoneWantedNumber)
+        entity._configured = configured
+        assert entity.native_min_value == low
+        assert entity.native_max_value == high
 
 
 class TestTheEntities:

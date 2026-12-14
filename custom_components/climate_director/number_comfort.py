@@ -123,8 +123,6 @@ class ZoneWantedNumber(_ZoneComfortNumber):
     _attr_icon = "mdi:thermometer"
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
-    _attr_native_min_value = WANTED_MIN
-    _attr_native_max_value = WANTED_MAX
     _attr_native_step = 0.5
     _attr_mode = NumberMode.BOX
 
@@ -150,6 +148,16 @@ class ZoneWantedNumber(_ZoneComfortNumber):
         )
         if restored is not None:
             self.coordinator.comfort.wanted[self._key] = restored
+
+    @property
+    def native_min_value(self) -> float:
+        """Lowest value; never above the menu value, so the request can always be cleared."""
+        return min(WANTED_MIN, self._configured)
+
+    @property
+    def native_max_value(self) -> float:
+        """Highest value; never below the menu value, so the request can always be cleared."""
+        return max(WANTED_MAX, self._configured)
 
     @property
     def native_value(self) -> float:
