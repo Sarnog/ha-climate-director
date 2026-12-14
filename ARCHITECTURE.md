@@ -1600,7 +1600,7 @@ wil indelen, wijzigt eerst dit hoofdstuk.
 | `coordinator_tracking.py` | wat een apparaat zelf doet | `_handle_change`, `_notice_precipitation`, `_notice_hand`, `_note_commanded_off`, `_note_commanded_on`, `_we_wanted_it_off`, `_we_wanted_it_on` |
 | `coordinator_round.py` | één beslisronde en haar klok | `_async_evaluate`, `_remember_families`, `_with_family_history`, `_schedule_deferral`, `_cancel_pending_deferral`, de klokherhaling |
 | `coordinator_reporting.py` | wat de koppeling meet en meldt | `unusable_entities`, `unsupported_modes`, `waiting_seconds`, `unusable_latest`, `stuck_zones` en de bijbehorende notitie- en meldfuncties |
-| `coordinator_comfort.py` | de gewenste temperaturen toepassen en laten vervallen | `refresh_comfort`, `build_comfort_config`, `comfort_changed`, `reset_comfort`, `expire_comfort` |
+| `coordinator_comfort.py` | de gewenste temperaturen toepassen en laten vervallen | `ComfortMixin`: `refresh_comfort`, `build_comfort_config`, `comfort_changed`, `reset_comfort`, `expire_comfort` |
 | `number_comfort.py` | de `number`-entiteiten voor de gewenste temperatuur | `ZoneWantedNumber`, `ZoneBandNumber`, `HouseShiftNumber`, `ComfortResetHoursNumber`, `resolve_restored` |
 | `coordinator_events.py` | de events naar buiten | `_fire_events`, `_fire_refusals`, `_refusal_data`, `_friendly`, `_open_openings`, `_event_data`, `wanted` |
 | `hand_start.py` | de handstart in de koppeling | `HandStartMixin`: herkenning, opslag en verval van een handstart |
@@ -1873,7 +1873,7 @@ zetten ruim tachtig privé attributen ervan; elk onderdeel houdt nu zijn eigen s
 | `coordinator_reporting.py` | `ReportingState` (`coordinator.reporting`) | `unusable_since`, `unusable_latest`, `unsupported_since`, `unapplied`, `waiting` |
 | `coordinator_events.py` | `EventsState` (`coordinator.events`) | `refused` |
 | `coordinator_lifecycle.py` | `LifecycleState` (`coordinator.lifecycle`) | `restored`, `closing` |
-| `coordinator_comfort.py` | `ComfortState` (`coordinator.comfort`) | `wanted`, `band`, `shift`, `capped`, `fallen_back`, `reset_hours`, `reset_when_asleep`, `reset_when_away`, `reset_at`, `was_asleep`, `was_away` |
+| `coordinator_state.py` | `ComfortState` (`coordinator.comfort`, geschreven door `coordinator_comfort.py` en de entiteiten) | `wanted`, `band`, `shift`, `capped`, `fallen_back`, `reset_hours`, `reset_when_asleep`, `reset_when_away`, `reset_at`, `was_asleep`, `was_away` |
 
 Wat een mixin bezit en een onderdeel moet lezen (de verzoeken en de overbrugging
 van de vooruit-verzoeken, de teruggegeven handen, het thuiskomst- en
@@ -3731,7 +3731,7 @@ agreement; whoever wants to rearrange a file changes this chapter first.
 | `coordinator_tracking.py` | what an appliance does by itself | `_handle_change`, `_notice_precipitation`, `_notice_hand`, `_note_commanded_off`, `_note_commanded_on`, `_we_wanted_it_off`, `_we_wanted_it_on` |
 | `coordinator_round.py` | one decision round and its clock | `_async_evaluate`, `_remember_families`, `_with_family_history`, `_schedule_deferral`, `_cancel_pending_deferral`, the clock repetition |
 | `coordinator_reporting.py` | what the binding measures and reports | `unusable_entities`, `unsupported_modes`, `waiting_seconds`, `unusable_latest`, `stuck_zones` and the note and report functions beside them |
-| `coordinator_comfort.py` | applying the wanted temperatures and letting them lapse | `refresh_comfort`, `build_comfort_config`, `comfort_changed`, `reset_comfort`, `expire_comfort` |
+| `coordinator_comfort.py` | applying the wanted temperatures and letting them lapse | `ComfortMixin`: `refresh_comfort`, `build_comfort_config`, `comfort_changed`, `reset_comfort`, `expire_comfort` |
 | `number_comfort.py` | the `number` entities for the wanted temperature | `ZoneWantedNumber`, `ZoneBandNumber`, `HouseShiftNumber`, `ComfortResetHoursNumber`, `resolve_restored` |
 | `coordinator_events.py` | the events going out | `_fire_events`, `_fire_refusals`, `_refusal_data`, `_friendly`, `_open_openings`, `_event_data`, `wanted` |
 | `hand_start.py` | the hand start in the binding | `HandStartMixin`: recognition, storage and expiry of a hand start |
@@ -4003,7 +4003,7 @@ to read and set well over eighty private attributes of it; each part now keeps i
 | `coordinator_reporting.py` | `ReportingState` (`coordinator.reporting`) | `unusable_since`, `unusable_latest`, `unsupported_since`, `unapplied`, `waiting` |
 | `coordinator_events.py` | `EventsState` (`coordinator.events`) | `refused` |
 | `coordinator_lifecycle.py` | `LifecycleState` (`coordinator.lifecycle`) | `restored`, `closing` |
-| `coordinator_comfort.py` | `ComfortState` (`coordinator.comfort`) | `wanted`, `band`, `shift`, `capped`, `fallen_back`, `reset_hours`, `reset_when_asleep`, `reset_when_away`, `reset_at`, `was_asleep`, `was_away` |
+| `coordinator_state.py` | `ComfortState` (`coordinator.comfort`, written by `coordinator_comfort.py` and the entities) | `wanted`, `band`, `shift`, `capped`, `fallen_back`, `reset_hours`, `reset_when_asleep`, `reset_when_away`, `reset_at`, `was_asleep`, `was_away` |
 
 What a mixin owns and a part must read (the pre-conditioning requests and their
 bypass, the handed-back hands, the homecoming and sleep moment, the storage) gets
