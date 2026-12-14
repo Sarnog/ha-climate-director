@@ -103,7 +103,9 @@ its entities through `AddConfigEntryEntitiesCallback`, an API available since
 
 1. Go to **Settings → Marketplace**.
 2. Select **Add from link** in the top right.
-3. Enter `Sarnog/ha-climate-director` and select **Add**. The first time, the Marketplace asks you to connect GitHub; that is needed for custom repositories. If it asks for the type, choose **Integration**.
+3. Enter `Sarnog/ha-climate-director` and select **Add**. The first time, the
+   Marketplace asks you to connect GitHub; that is needed for custom
+   repositories. If it asks for the type, choose **Integration**.
 4. Open the repository, install **Climate Director**, and restart Home Assistant.
 
 **Through HACS** (Home Assistant older than 2026.11):
@@ -955,7 +957,8 @@ accept.
 **What you need.** The examples below use the custom card **Simple Timer Card**
 (<https://github.com/eyalgal/simple-timer-card>), which sits in the Marketplace:
 Settings → Marketplace → search for "Simple Timer Card" → Install → then refresh
-the page (older than 2026.11: HACS → Frontend → search → Download). Manually works too: put `simple-timer-card.js` from the newest release
+the page (older than 2026.11: HACS → Frontend → search → Download). Manually
+works too: put `simple-timer-card.js` from the newest release
 in `config/www` and add `/local/simple-timer-card.js` as a dashboard resource of
 type `module`. The integration works without this card as well — the end-time
 sensor is there either way; the card is only for the dashboard.

@@ -103,7 +103,9 @@ haar entiteiten toe met `AddConfigEntryEntitiesCallback`, en die API bestaat sin
 
 1. Ga naar **Instellingen → Marketplace**.
 2. Kies rechtsboven **Add from link**.
-3. Vul `Sarnog/ha-climate-director` in en kies **Add**. De Marketplace vraagt de eerste keer om GitHub te koppelen; dat is nodig voor eigen repositories. Vraagt hij om het type, kies dan **Integration**.
+3. Vul `Sarnog/ha-climate-director` in en kies **Add**. De Marketplace vraagt de
+   eerste keer om GitHub te koppelen; dat is nodig voor eigen repositories.
+   Vraagt hij om het type, kies dan **Integration**.
 4. Open de repository, installeer **Climate Director** en herstart Home Assistant.
 
 **Via HACS** (Home Assistant ouder dan 2026.11):

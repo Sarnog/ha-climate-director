@@ -103,7 +103,9 @@ depuis 2025.3.
 
 1. Allez dans **Paramètres → Marketplace**.
 2. Choisissez **Add from link** en haut à droite.
-3. Saisissez `Sarnog/ha-climate-director` et choisissez **Add**. La première fois, le Marketplace demande de connecter GitHub ; c'est nécessaire pour les dépôts personnalisés. S'il demande le type, choisissez **Integration**.
+3. Saisissez `Sarnog/ha-climate-director` et choisissez **Add**. La première
+   fois, le Marketplace demande de connecter GitHub ; c'est nécessaire pour les
+   dépôts personnalisés. S'il demande le type, choisissez **Integration**.
 4. Ouvrez le dépôt, installez **Climate Director**, puis redémarrez Home Assistant.
 
 **Via HACS** (Home Assistant antérieur à 2026.11) :

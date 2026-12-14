@@ -99,7 +99,9 @@
 
 1. اذهب إلى **الإعدادات ← Marketplace**.
 2. اختر **Add from link** أعلى اليمين.
-3. أدخل `Sarnog/ha-climate-director` واختر **Add**. في المرة الأولى يطلب Marketplace ربط GitHub، وهذا لازم للمستودعات المخصصة. وإن سأل عن النوع فاختر **Integration**.
+3. أدخل `Sarnog/ha-climate-director` واختر **Add**. في المرة الأولى يطلب
+   Marketplace ربط GitHub، وهذا لازم للمستودعات المخصصة. وإن سأل عن النوع فاختر
+   **Integration**.
 4. افتح المستودع وثبّت **Climate Director** ثم أعد تشغيل Home Assistant.
 
 **عبر HACS** (Home Assistant أقدم من 2026.11):
@@ -892,7 +894,8 @@ data:
 **ما تحتاجه.** تستعمل الأمثلة أدناه البطاقة المخصّصة **Simple Timer Card**
 (<https://github.com/eyalgal/simple-timer-card>)، وهي في Marketplace:
 الإعدادات ← Marketplace ← ابحث عن «Simple Timer Card» ← تثبيت ← ثم
-أعد تحميل الصفحة (قبل 2026.11: HACS ← Frontend ← ابحث ← تنزيل). ويدويًا أيضًا: ضع `simple-timer-card.js` من أحدث إصدار في
+أعد تحميل الصفحة (قبل 2026.11: HACS ← Frontend ← ابحث ← تنزيل). ويدويًا أيضًا:
+ضع `simple-timer-card.js` من أحدث إصدار في
 `config/www` وأضف `/local/simple-timer-card.js` كمصدر للوحة التحكم من النوع
 `module`. والتكامل يعمل أيضًا بدون هذه البطاقة — فمستشعر وقت الانتهاء موجود في
 كل الأحوال؛ والبطاقة للوحة التحكم فقط.
