@@ -283,6 +283,7 @@ class TestARestart:
         await set_number(home, "zone_woonkamer_heat_wanted", 22.0)
         await set_number(home, "zone_woonkamer_heat_band", 2.0)
         await set_number(home, "cool_shift", -0.5)
+        await set_number(home, "zone_woonkamer_cool_shift", 1.0)
         until = home.values("comfort_reset_hours")[ATTR_UNTIL]
 
         assert await home.hass.config_entries.async_reload(home.entry.entry_id)
@@ -291,6 +292,7 @@ class TestARestart:
         assert heating_stop(home) == 22.0
         assert home.coordinator.config.zone("woonkamer").heat.hysteresis == 2.0
         assert home.coordinator.comfort.shift == {COOL: -0.5}
+        assert home.coordinator.comfort.zone_shift == {("woonkamer", COOL): 1.0}
         assert home.coordinator.comfort.reset_hours == 3
         assert home.values("comfort_reset_hours")[ATTR_UNTIL] == until
 
