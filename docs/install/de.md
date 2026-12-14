@@ -99,7 +99,14 @@ ein Sensor über `unit_of_measurement`, eine Wetterquelle über
 ihre Entitäten über `AddConfigEntryEntitiesCallback` hinzu, und diese API gibt
 es seit 2025.3.
 
-**Über HACS** (empfohlen):
+**Über den Marketplace** (Home Assistant 2026.11 oder neuer, empfohlen):
+
+1. Gehe zu **Einstellungen → Marketplace**.
+2. Wähle oben rechts **Add from link**.
+3. Gib `Sarnog/ha-climate-director` ein und wähle **Add**. Beim ersten Mal bittet der Marketplace darum, GitHub zu verbinden; das ist für eigene Repositories nötig. Fragt er nach dem Typ, wähle **Integration**.
+4. Öffne das Repository, installiere **Climate Director** und starte Home Assistant neu.
+
+**Über HACS** (Home Assistant älter als 2026.11):
 
 1. Öffne HACS.
 2. Gehe oben rechts auf die drei Punkte und wähle **Benutzerdefinierte
@@ -958,9 +965,10 @@ dem, was das Gerät annimmt.
 ## Eine Übersteuerung mit Laufzeit auf dem Dashboard
 
 **Was du brauchst.** Die Beispiele unten nutzen die Custom Card **Simple Timer
-Card** (<https://github.com/eyalgal/simple-timer-card>), die im normalen
-HACS-Store steht: HACS → Frontend → nach „Simple Timer Card“ suchen →
-Herunterladen → danach die Seite neu laden. Von Hand geht es auch: leg
+Card** (<https://github.com/eyalgal/simple-timer-card>), die im Marketplace
+steht: Einstellungen → Marketplace → nach „Simple Timer Card“ suchen →
+Installieren → danach die Seite neu laden (älter als 2026.11: HACS → Frontend →
+suchen → Herunterladen). Von Hand geht es auch: leg
 `simple-timer-card.js` aus dem neuesten Release in `config/www` und füge
 `/local/simple-timer-card.js` als Dashboard-Ressource vom Typ `module` hinzu. Die
 Integration funktioniert auch ohne diese Karte — den Endzeit-Sensor gibt es so

@@ -99,7 +99,14 @@ die rekent Home Assistant zelf niet om.
 haar entiteiten toe met `AddConfigEntryEntitiesCallback`, en die API bestaat sinds
 2025.3.
 
-**Via HACS** (aanbevolen):
+**Via de Marketplace** (Home Assistant 2026.11 of nieuwer, aanbevolen):
+
+1. Ga naar **Instellingen → Marketplace**.
+2. Kies rechtsboven **Add from link**.
+3. Vul `Sarnog/ha-climate-director` in en kies **Add**. De Marketplace vraagt de eerste keer om GitHub te koppelen; dat is nodig voor eigen repositories. Vraagt hij om het type, kies dan **Integration**.
+4. Open de repository, installeer **Climate Director** en herstart Home Assistant.
+
+**Via HACS** (Home Assistant ouder dan 2026.11):
 
 1. Open HACS.
 2. Ga naar de drie puntjes rechtsboven en kies **Aangepaste repositories**.
@@ -950,8 +957,9 @@ apparaat wél aanneemt.
 
 **Wat je nodig hebt.** De voorbeelden hieronder gebruiken de custom card
 **Simple Timer Card** (<https://github.com/eyalgal/simple-timer-card>), die in de
-gewone HACS-winkel staat: HACS → Frontend → zoeken op "Simple Timer Card" →
-Downloaden → daarna de pagina verversen. Handmatig kan het ook: zet
+Marketplace staat: Instellingen → Marketplace → zoeken op "Simple Timer Card" →
+Installeren → daarna de pagina verversen (ouder dan 2026.11: HACS → Frontend →
+zoeken → Downloaden). Handmatig kan het ook: zet
 `simple-timer-card.js` uit de nieuwste release in `config/www` en voeg als
 dashboardresource `/local/simple-timer-card.js` toe met type `module`. De
 integratie werkt ook zónder deze kaart — de eindtijdsensor is er hoe dan ook; de
