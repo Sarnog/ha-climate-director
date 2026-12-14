@@ -777,10 +777,10 @@ Eén device per installatie, met daaronder:
 | `button.*_<zone>_met_de_hand_starten` | start deze zone met de hand door het wachten op slaper, opsta-rem of stiltevenster heen |
 | `select.*_seizoen` | zet het seizoen met de hand op Automatisch, Zomer of Winter; de keuze overleeft een herstart |
 
-De zone-entiteiten staan onder het apparaat van de zone (bijvoorbeeld *Zolder*), de huisbrede onder het apparaat
-van de installatie. Hierboven staan de ID-patronen; het entiteit-ID volgt de naam, dus bij een zone staat de
-zonenaam ervoor (bijvoorbeeld `number.zolder_gewenst_koelen`). Bestaande installaties houden hun oude entiteit-
-ID's.
+De entiteiten voor gewenste temperatuur en dode band staan onder het apparaat van de zone (bijvoorbeeld
+*Zolder*), de huisbrede en de overige zone-entiteiten (zoals prioriteit en override) onder het apparaat van de
+installatie. Hierboven staan de ID-patronen; het entiteit-ID volgt de naam, dus bij een zone staat de zonenaam
+ervoor (bijvoorbeeld `number.zolder_gewenst_koelen`). Bestaande installaties houden hun oude entiteit-ID's.
 
 De namen van deze entiteiten worden vertaald, en Home Assistant leidt de
 entiteit-ID van de naam af. Staat je Home Assistant in een andere taal, dan

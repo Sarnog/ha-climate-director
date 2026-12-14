@@ -800,10 +800,11 @@ Un appareil par installation, avec en dessous :
 | `button.*_demarrer_<zone>_manuellement` | démarre cette zone à la main à travers l'attente d'un dormeur, le frein de lever ou la plage de silence |
 | `select.*_saison` | règle la saison à la main sur Automatique, Été ou Hiver ; le choix survit à un redémarrage |
 
-Les entités de zone sont rattachées à l'appareil de la zone (par exemple *Grenier*), celles de toute la maison à
-l'appareil de l'installation. Ci-dessus figurent les motifs d'identifiant ; l'identifiant d'entité suit le nom,
-donc pour une zone le nom de la zone vient d'abord (par exemple `number.grenier_souhaite_refroidissement`). Les
-installations existantes gardent leurs anciens identifiants.
+Les entités de température souhaitée et de bande morte sont rattachées à l'appareil de la zone (par exemple
+*Grenier*), celles de toute la maison et les autres entités de zone (priorité, dérogation) à l'appareil de
+l'installation. Ci-dessus figurent les motifs d'identifiant ; l'identifiant d'entité suit le nom, donc pour une
+zone le nom de la zone vient d'abord (par exemple `number.grenier_souhaite_refroidissement`). Les installations
+existantes gardent leurs anciens identifiants.
 
 Les noms de ces entités sont traduits, et Home Assistant déduit l'identifiant
 d'entité du nom. Si votre Home Assistant est dans une autre langue, elles s'y

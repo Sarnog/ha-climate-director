@@ -5,7 +5,7 @@
 # Gewenste temperatuur snel aanpassen
 
 Je hoeft niet meer door het zonemenu om te bepalen hoe warm of koel het moet zijn. Per zone en
-taak (verwarmen, koelen) maakt de integratie twee entiteiten aan, plus een paar voor het hele huis. De zone-entiteiten staan
+taak (verwarmen, koelen) maakt de integratie twee entiteiten aan, plus een paar voor het hele huis. De entiteiten voor gewenste temperatuur en dode band staan
 onder het apparaat van de zone (bijvoorbeeld *Zolder*), dus de naam blijft kort. **Een zone krijgt alleen een
 entiteit voor een taak die in het zonemenu aanstaat**: heeft een zone geen koelen, dan is er ook geen `Gewenst koelen`.
 
@@ -86,7 +86,10 @@ en laat je de timer of een schakelaar het later terugzetten.
 # Wanted temperature, quick adjust
 
 You no longer have to go through the zone menu to decide how warm or cool it should be. Per zone
-and duty (heating, cooling) the integration creates two entities, plus a few for the whole house:
+and duty (heating, cooling) the integration creates two entities, plus a few for the whole house. The
+wanted-temperature and dead-band entities sit under the zone's device (for example *Attic*), so the name stays
+short. **A zone only gets an entity for a duty that is switched on in its zone menu**: a zone without cooling has
+no `Wanted cooling`.
 
 | Entity | What it does |
 |---|---|

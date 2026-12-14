@@ -774,9 +774,10 @@ One device per installation, holding:
 | `button.*_start_<zone>_by_hand` | starts this zone by hand through the waiting for a sleeper, the rise brake or the quiet window |
 | `select.*_season` | sets the season by hand to Automatic, Summer or Winter; the choice survives a restart |
 
-The zone entities sit under the zone's device (for example *Attic*), the house-wide ones under the
-installation's device. Above are the id patterns; the entity id follows the name, so a zone's name comes first
-(for example `number.attic_wanted_cooling`). Existing installations keep their old entity ids.
+The wanted-temperature and dead-band entities sit under the zone's device (for example *Attic*), the house-wide
+ones and the other zone entities (such as priority and override) under the installation's device. Above are the
+id patterns; the entity id follows the name, so a zone's name comes first (for example
+`number.attic_wanted_cooling`). Existing installations keep their old entity ids.
 
 The names of these entities are translated, and Home Assistant derives the
 entity id from the name. With Home Assistant in another language they are

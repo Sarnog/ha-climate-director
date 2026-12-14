@@ -785,10 +785,10 @@ Ein Gerät pro Installation, darunter:
 | `button.*_<zone>_von_hand_starten` | startet diese Zone von Hand durch das Warten auf einen Schläfer, die Aufsteh-Bremse oder das Ruhefenster |
 | `select.*_jahreszeit` | stellt die Jahreszeit von Hand auf Automatisch, Sommer oder Winter; die Wahl überlebt einen Neustart |
 
-Die Zonen-Entitäten hängen am Gerät der Zone (zum Beispiel *Dachboden*), die hausweiten am Gerät der
-Installation. Oben stehen die ID-Muster; die Entitäts-ID folgt dem Namen, bei einer Zone steht also der
-Zonenname davor (zum Beispiel `number.dachboden_komfort_kuhlen`). Bestehende Installationen behalten ihre alten
-Entitäts-IDs.
+Die Entitäten für Komforttemperatur und Totzone hängen am Gerät der Zone (zum Beispiel *Dachboden*), die
+hausweiten und die übrigen Zonen-Entitäten (etwa Priorität und Übersteuerung) am Gerät der Installation. Oben
+stehen die ID-Muster; die Entitäts-ID folgt dem Namen, bei einer Zone steht also der Zonenname davor (zum
+Beispiel `number.dachboden_komfort_kuhlen`). Bestehende Installationen behalten ihre alten Entitäts-IDs.
 
 Die Namen dieser Entitäten werden übersetzt, und Home Assistant leitet die
 Entitäts-ID vom Namen ab. Steht dein Home Assistant in einer anderen Sprache,

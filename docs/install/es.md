@@ -787,10 +787,11 @@ Un dispositivo por instalación, con debajo:
 | `button.*_iniciar_<zone>_manualmente` | inicia esta zona a mano a través de la espera de quien duerme, el freno de madrugar o la franja de silencio |
 | `select.*_estacion` | pone la estación a mano en Automático, Verano o Invierno; la elección sobrevive a un reinicio |
 
-Las entidades de zona cuelgan del dispositivo de la zona (por ejemplo *Desván*), las de toda la casa del
-dispositivo de la instalación. Arriba figuran los patrones de id; el id de entidad sigue el nombre, así que en
-una zona va primero el nombre de la zona (por ejemplo `number.desvan_deseada_refrigeracion`). Las instalaciones
-existentes conservan sus ids antiguos.
+Las entidades de temperatura deseada y banda muerta cuelgan del dispositivo de la zona (por ejemplo *Desván*),
+las de toda la casa y las demás entidades de zona (prioridad, anulación) del dispositivo de la instalación.
+Arriba figuran los patrones de id; el id de entidad sigue el nombre, así que en una zona va primero el nombre de
+la zona (por ejemplo `number.desvan_deseada_refrigeracion`). Las instalaciones existentes conservan sus ids
+antiguos.
 
 Los nombres de estas entidades están traducidos, y Home Assistant deduce el id
 de entidad del nombre. Si tu Home Assistant está en otro idioma, allí se llaman
