@@ -855,8 +855,8 @@ ombre, il n'exécute toujours rien — il recalcule seulement.
 
 Les réglages d'une zone comptent trois nombres par tâche : la consigne, le point de départ et la bande morte. Les
 changer un par un dans le menu est fastidieux quand des invités arrivent, alors le director les propose aussi comme
-entités à mettre sur un tableau de bord. Ce que tu règles dans le menu reste la valeur par défaut ; ce que tu demandes
-ici s'y ajoute.
+entités à mettre sur un tableau de bord. Ce que vous réglez dans le menu reste la valeur par défaut ; ce que vous
+demandez ici s'y ajoute.
 
 - **Par zone et par tâche** : `number.*_<zone>_temperature_souhaitee_en_chauffage` et
   `number.*_<zone>_temperature_souhaitee_en_refroidissement` sont la température jusqu'à laquelle la zone chauffe ou
@@ -866,7 +866,7 @@ ici s'y ajoute.
 - **Pour toute la maison** : `number.*_decalage_du_chauffage_toute_la_maison` et
   `number.*_decalage_du_refroidissement_toute_la_maison` ajoutent des degrés à toutes les zones à la fois, en plus de
   la température souhaitée de chaque zone.
-- **Chauffage et refroidissement restent séparés** : si tu demandes un chauffage plus haut que le point où le
+- **Chauffage et refroidissement restent séparés** : si vous demandez un chauffage plus haut que le point où le
   refroidissement commence, le director le plafonne juste en dessous, avec au moins un demi-degré d'écart. L'entité
   montre alors `capped_to_celsius` en attribut et le journal contient un avertissement. Une zone aux valeurs
   inutilisables revient au menu.
@@ -875,7 +875,7 @@ ici s'y ajoute.
   `switch.*_reinitialiser_les_temperatures_souhaitees_quand_tout_le_monde_dort` et
   `switch.*_reinitialiser_les_temperatures_souhaitees_quand_tout_le_monde_est_parti` sont facultatifs, et
   `button.*_reinitialiser_les_temperatures_souhaitees` le fait à la main. Sans eux les valeurs restent jusqu'à ce que
-  tu les changes toi-même ; elles survivent aussi à un redémarrage.
+  vous les changiez vous-même ; elles survivent aussi à un redémarrage.
 
 Un exemple de tableau de bord se trouve dans [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).
 

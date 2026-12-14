@@ -29,7 +29,6 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
 from . import (
-    coordinator_comfort,
     coordinator_events,
     coordinator_lifecycle,
     coordinator_reporting,
@@ -46,6 +45,7 @@ from .const import (
     DOMAIN,
     STORAGE_VERSION,
 )
+from .coordinator_comfort import ComfortMixin
 from .coordinator_state import (
     ComfortState,
     EventsState,
@@ -111,6 +111,7 @@ def storage_key(entry_id: str) -> str:
 
 
 class ClimateDirectorCoordinator(
+    ComfortMixin,
     RoomPresenceMixin,
     HandStartMixin,
     StateStoreMixin,
@@ -145,23 +146,10 @@ class ClimateDirectorCoordinator(
         self.reporting = ReportingState()
         self.events = EventsState()
         self.lifecycle = LifecycleState()
-        self.base_config: DirectorConfig = config_from_dict(
+        self.config: DirectorConfig = config_from_dict(
             entry.options.get(CONF_INSTALLATION) or entry.data.get(CONF_INSTALLATION) or {}
         )
-        """De opgeslagen configuratie, zoals de gebruiker hem in het menu zette.
-
-        The stored configuration, as the user set it in the menu.
-        """
-        self.config: DirectorConfig = self.base_config
-        """De configuratie waar `decide()` mee werkt: de opgeslagen, met de gewenste
-        temperaturen van de gebruiker erover (`coordinator_comfort.py`). Zonder
-        verzoeken is dit hetzelfde object als `base_config`.
-
-        The configuration `decide()` works with: the stored one, with the user's
-        wanted temperatures on top (`coordinator_comfort.py`). Without requests this
-        is the same object as `base_config`.
-        """
-        self.comfort = ComfortState()
+        self.base_config, self.comfort = self.config, ComfortState()
         self._started_at = dt_util.now()
         """Het opstartmoment; openingen die daarvoor al openstonden tellen direct.
 
@@ -201,14 +189,11 @@ class ClimateDirectorCoordinator(
         """
         self.precondition_until: dict[str, datetime] = {}
         self.precondition_bypass: set[str] = set()
-        # De bestandsnaam zegt nog "precondition" omdat hij dat ooit alleen
-        # was. Hernoemen zou de lopende verzoeken van elke bestaande
-        # installatie weggooien, en daar is de naam van een bestand het niet
-        # waard.
+        # De bestandsnaam zegt nog "precondition" omdat hij dat ooit alleen was. Hernoemen
+        # zou de lopende verzoeken van elke installatie weggooien: de naam is dat niet waard.
         #
-        # The file name still says "precondition" because that is all it once
-        # held. Renaming it would throw away the running requests of every
-        # existing installation, and a file name is not worth that.
+        # The file name still says "precondition" because that is all it once held. Renaming
+        # it would throw away every installation's running requests: the name is not worth it.
         self.store: Store[dict[str, Any]] = Store(
             hass, STORAGE_VERSION, storage_key(entry.entry_id)
         )
@@ -357,21 +342,6 @@ class ClimateDirectorCoordinator(
     def async_request_evaluation(self) -> None:
         """Ask for a fresh decision, from a switch or a service call."""
         self.round.debouncer.async_schedule_call()
-
-    def refresh_comfort(self, *args: Any, **kwargs: Any) -> Any:
-        return coordinator_comfort.refresh_comfort(self, *args, **kwargs)
-
-    def build_comfort_config(self, *args: Any, **kwargs: Any) -> Any:
-        return coordinator_comfort.build_comfort_config(self, *args, **kwargs)
-
-    def comfort_changed(self, *args: Any, **kwargs: Any) -> Any:
-        return coordinator_comfort.comfort_changed(self, *args, **kwargs)
-
-    def reset_comfort(self, *args: Any, **kwargs: Any) -> Any:
-        return coordinator_comfort.reset_comfort(self, *args, **kwargs)
-
-    def expire_comfort(self, *args: Any, **kwargs: Any) -> Any:
-        return coordinator_comfort.expire_comfort(self, *args, **kwargs)
 
     def _calendar_says_holiday(self, *args: Any, **kwargs: Any) -> Any:
         return coordinator_lifecycle.calendar_says_holiday(self, *args, **kwargs)
