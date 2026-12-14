@@ -832,6 +832,9 @@
       },
       "zone_hand_start": {
         "name": "Start {zone} by hand"
+      },
+      "comfort_reset": {
+        "name": "Reset wanted temperatures"
       }
     },
     "switch": {
@@ -849,6 +852,12 @@
       },
       "opening_bypass": {
         "name": "{opening} bypass"
+      },
+      "comfort_reset_asleep": {
+        "name": "Reset wanted temperatures when everybody sleeps"
+      },
+      "comfort_reset_away": {
+        "name": "Reset wanted temperatures when everybody has left"
       }
     },
     "number": {
@@ -857,6 +866,27 @@
       },
       "precondition_minutes": {
         "name": "Pre-conditioning duration"
+      },
+      "zone_heat_wanted": {
+        "name": "{zone} wanted temperature (heating)"
+      },
+      "zone_cool_wanted": {
+        "name": "{zone} wanted temperature (cooling)"
+      },
+      "zone_heat_band": {
+        "name": "{zone} heating dead band"
+      },
+      "zone_cool_band": {
+        "name": "{zone} cooling dead band"
+      },
+      "heat_shift": {
+        "name": "Heating shift (whole house)"
+      },
+      "cool_shift": {
+        "name": "Cooling shift (whole house)"
+      },
+      "comfort_reset_hours": {
+        "name": "Wanted temperatures lapse after (hours, 0 = never)"
       }
     },
     "select": {

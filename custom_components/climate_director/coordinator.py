@@ -45,7 +45,9 @@ from .const import (
     DOMAIN,
     STORAGE_VERSION,
 )
+from .coordinator_comfort import ComfortMixin
 from .coordinator_state import (
+    ComfortState,
     EventsState,
     LifecycleState,
     ReportingState,
@@ -109,6 +111,7 @@ def storage_key(entry_id: str) -> str:
 
 
 class ClimateDirectorCoordinator(
+    ComfortMixin,
     RoomPresenceMixin,
     HandStartMixin,
     StateStoreMixin,
@@ -146,6 +149,7 @@ class ClimateDirectorCoordinator(
         self.config: DirectorConfig = config_from_dict(
             entry.options.get(CONF_INSTALLATION) or entry.data.get(CONF_INSTALLATION) or {}
         )
+        self.base_config, self.comfort = self.config, ComfortState()
         self._started_at = dt_util.now()
         """Het opstartmoment; openingen die daarvoor al openstonden tellen direct.
 
@@ -185,14 +189,11 @@ class ClimateDirectorCoordinator(
         """
         self.precondition_until: dict[str, datetime] = {}
         self.precondition_bypass: set[str] = set()
-        # De bestandsnaam zegt nog "precondition" omdat hij dat ooit alleen
-        # was. Hernoemen zou de lopende verzoeken van elke bestaande
-        # installatie weggooien, en daar is de naam van een bestand het niet
-        # waard.
+        # De bestandsnaam zegt nog "precondition" omdat hij dat ooit alleen was. Hernoemen
+        # zou de lopende verzoeken van elke installatie weggooien: de naam is dat niet waard.
         #
-        # The file name still says "precondition" because that is all it once
-        # held. Renaming it would throw away the running requests of every
-        # existing installation, and a file name is not worth that.
+        # The file name still says "precondition" because that is all it once held. Renaming
+        # it would throw away every installation's running requests: the name is not worth it.
         self.store: Store[dict[str, Any]] = Store(
             hass, STORAGE_VERSION, storage_key(entry.entry_id)
         )

@@ -14,6 +14,7 @@ from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, Home
 from homeassistant.helpers.storage import Store
 
 from .coordinator_state import (
+    ComfortState,
     EventsState,
     LifecycleState,
     ReportingState,
@@ -51,6 +52,8 @@ class CoordinatorSurface:
     """
 
     config: DirectorConfig
+    base_config: DirectorConfig
+    comfort: ComfortState
     hass: HomeAssistant
     name: str
     shadow: bool
@@ -163,6 +166,8 @@ class CoordinatorSurface:
     consume_pending_override_changes: Callable[[WorldState], tuple[Change, ...]]
     drop_lapsed_override_timers: Callable[[], None]
     note_house_asleep: Callable[[WorldState], WorldState]
+    build_comfort_config: Callable[[], None]
+    expire_comfort: Callable[[WorldState], None]
     async_restore_state: Callable[[], Coroutine[Any, Any, None]]
     async_save_pending_state: Callable[[], None]
     store_payload: Callable[[], dict[str, Any]]

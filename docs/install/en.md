@@ -27,6 +27,7 @@ one before it.
 - [What you get in Home Assistant](#what-you-get-in-home-assistant)
 - [The switches and buttons](#the-switches-and-buttons)
 - [Actions](#actions)
+- [Setting the wanted temperature](#setting-the-wanted-temperature)
 - [Pre-conditioning](#pre-conditioning)
 - [An override with a duration](#an-override-with-a-duration)
 - [Watching a timed override on the dashboard](#watching-a-timed-override-on-the-dashboard)
@@ -750,6 +751,16 @@ One device per installation, holding:
 | `switch.*_<opening>_bypass` | on = this opening counts nowhere; not for its own zones, nor for the house-wide stop |
 | `number.*_<zone>_priority` | this zone's precedence; settable from an automation too |
 | `number.*_pre_conditioning_duration` | how long one press of a pre-conditioning button lasts |
+| `number.*_<zone>_wanted_temperature_heating` | the temperature this zone heats to; its switch-on point and setpoint follow |
+| `number.*_<zone>_wanted_temperature_cooling` | the temperature this zone cools to; its switch-on point and setpoint follow |
+| `number.*_<zone>_heating_dead_band` | how far the room may drop before heating starts again (under *Configuration*) |
+| `number.*_<zone>_cooling_dead_band` | how far the room may rise before cooling starts again (under *Configuration*) |
+| `number.*_heating_shift_whole_house` | degrees added to the wanted heating temperature of every zone at once; +2 for visitors |
+| `number.*_cooling_shift_whole_house` | degrees added to the wanted cooling temperature of every zone at once |
+| `number.*_wanted_temperatures_lapse_after_hours_0_never` | after this many hours everything asked for here falls back on the menu; 0 = never |
+| `switch.*_reset_wanted_temperatures_when_everybody_sleeps` | lets everything asked for here lapse the moment the house goes to sleep |
+| `switch.*_reset_wanted_temperatures_when_everybody_has_left` | lets everything asked for here lapse the moment everybody has left |
+| `button.*_reset_wanted_temperatures` | puts every wanted temperature back on what the menu says, at once |
 | `button.*_<zone>_pre_condition` | pre-conditions this zone |
 | `button.*_start_<zone>_by_hand` | starts this zone by hand through the waiting for a sleeper, the rise brake or the quiet window |
 | `select.*_season` | sets the season by hand to Automatic, Summer or Winter; the choice survives a restart |
@@ -811,6 +822,28 @@ limit expires.
 
 `climate_director.evaluate` is handy while setting up. In shadow mode it still
 executes nothing — it only recomputes.
+
+## Setting the wanted temperature
+
+The settings of a zone hold three numbers per duty: the setpoint, the switch-on point and the dead band. Changing them
+one by one in the menu is a lot of work when visitors arrive, so the director also offers them as entities you can put
+on a dashboard. What you set in the menu stays the default; what you ask for here is on top of it.
+
+- **Per zone and duty**: `number.*_<zone>_wanted_temperature_heating` and `number.*_<zone>_wanted_temperature_cooling`
+  are the temperature the zone heats or cools to. The switch-on point and the setpoint follow, so the numbers stay in
+  step. `number.*_<zone>_heating_dead_band` and `number.*_<zone>_cooling_dead_band` say how far the room may drift
+  before the duty starts again.
+- **For the whole house**: `number.*_heating_shift_whole_house` and `number.*_cooling_shift_whole_house` add degrees
+  to every zone at once, on top of the wanted temperature of that zone.
+- **Heating and cooling stay apart**: ask for heating higher than where cooling starts and the director caps it just
+  below the cooling point, with at least half a degree in between. The entity then shows `capped_to_celsius` as an
+  attribute and the log carries a warning. A zone whose values are unusable falls back on the menu.
+- **Falling back**: `number.*_wanted_temperatures_lapse_after_hours_0_never` counts from the last change, and 0 means
+  never. `switch.*_reset_wanted_temperatures_when_everybody_sleeps` and
+  `switch.*_reset_wanted_temperatures_when_everybody_has_left` are optional, and `button.*_reset_wanted_temperatures`
+  does it by hand. Without any of these the values stay until you change them yourself; they also survive a restart.
+
+A dashboard example is in [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).
 
 ## Pre-conditioning
 

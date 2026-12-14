@@ -489,7 +489,7 @@ FROZEN_MODULES: dict[str, int] = {
 FUNCTION_EXCEPTIONS: dict[tuple[str, str], int] = {
     ("engine/commands.py", "build_commands"): 208,
     ("engine/commands.py", "generator_commands"): 192,
-    ("coordinator.py", "__init__"): 184,
+    ("coordinator.py", "__init__"): 182,
     ("engine/validation_zones.py", "rule_zones"): 164,
     ("engine/constraints.py", "resolve"): 128,
     ("engine/candidates.py", "collect_wishes"): 137,

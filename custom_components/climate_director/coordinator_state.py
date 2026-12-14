@@ -30,6 +30,7 @@ from homeassistant.core import CALLBACK_TYPE
 from homeassistant.helpers.debounce import Debouncer
 
 from .engine import ModeFamily, Plan
+from .engine.comfort import Capped
 from .engine.heat_pick import OFF, HeatPick
 from .engine.plan import Reason
 
@@ -220,3 +221,71 @@ class LifecycleState:
 
     Once the installation is being torn down, nothing may go out anymore.
     """
+
+
+@dataclass
+class ComfortState:
+    """What somebody asked for at run time: the wanted temperatures and when they lapse.
+
+    De getallen zelf staan in een `Comfort` voor de engine; dit is de
+    boekhouding eromheen. De entiteiten schrijven hierheen en lezen hieruit, dus
+    er is één plek die weet wat er gevraagd is.
+
+    The numbers themselves go into a `Comfort` for the engine; this is the
+    bookkeeping around it. The entities write here and read from here, so there
+    is one place that knows what was asked.
+    """
+
+    wanted: dict[tuple[str, ModeFamily], float] = field(default_factory=dict)
+    """Gewenste temperatuur per `(zone_id, taak)`; alleen wat afwijkt van de configuratie.
+
+    Wanted temperature per `(zone_id, duty)`; only what differs from the configuration.
+    """
+
+    band: dict[tuple[str, ModeFamily], float] = field(default_factory=dict)
+    """Dode band per `(zone_id, taak)`; alleen wat afwijkt / dead band, only what differs."""
+
+    shift: dict[ModeFamily, float] = field(default_factory=dict)
+    """Huisbrede verschuiving per taak / house-wide shift per duty."""
+
+    capped: tuple[Capped, ...] = ()
+    """Wat de laatste keer is teruggebracht om verwarmen en koelen uit elkaar te houden.
+
+    What was pulled back the last time to keep heating and cooling apart.
+    """
+
+    fallen_back: tuple[str, ...] = ()
+    """De zones die op hun configuratie terugvielen.
+
+    The zones that fell back on their configuration.
+    """
+
+    reset_hours: float = 0.0
+    """Na hoeveel uur alles terugvalt; 0 betekent nooit / hours until all lapses; 0 means never."""
+
+    reset_when_asleep: bool = False
+    """Terugzetten zodra iedereen gaat slapen / lapse the moment everybody goes to sleep."""
+
+    reset_when_away: bool = False
+    """Terugzetten zodra iedereen het huis uit is / lapse the moment everybody has left."""
+
+    reset_at: datetime | None = None
+    """Het moment waarop de tijdelijke waarden vervallen, of `None` / when the values lapse."""
+
+    was_asleep: bool | None = None
+    """Sliep het huis de vorige ronde? `None` is nog niet gezien: alleen een overgang telt, dus
+    een herstart midden in de nacht laat niets vervallen.
+
+    Did the house sleep last round? `None` is not seen yet: only a transition counts, so a
+    restart in the middle of the night lets nothing lapse.
+    """
+
+    was_away: bool | None = None
+    """Was het huis de vorige ronde leeg? Zelfde regels.
+
+    Was the house empty last round? Same rules.
+    """
+
+    def asked(self) -> bool:
+        """Return whether anything differs from the configuration."""
+        return bool(self.wanted or self.band or any(self.shift.values()))

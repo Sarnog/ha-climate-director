@@ -71,6 +71,7 @@ TESTS = Path(__file__).parent
 #:
 #: The mixins inheriting from the protocol; the coordinator inherits from them.
 MIXIN_FILES = (
+    "coordinator_comfort.py",
     "overrides.py",
     "preconditions.py",
     "hand.py",

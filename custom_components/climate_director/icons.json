@@ -28,6 +28,9 @@
       },
       "zone_hand_start": {
         "default": "mdi:gesture-tap-button"
+      },
+      "comfort_reset": {
+        "default": "mdi:backup-restore"
       }
     },
     "number": {
@@ -36,6 +39,27 @@
       },
       "precondition_minutes": {
         "default": "mdi:timer-outline"
+      },
+      "zone_heat_wanted": {
+        "default": "mdi:thermometer"
+      },
+      "zone_cool_wanted": {
+        "default": "mdi:thermometer"
+      },
+      "zone_heat_band": {
+        "default": "mdi:arrow-expand-vertical"
+      },
+      "zone_cool_band": {
+        "default": "mdi:arrow-expand-vertical"
+      },
+      "heat_shift": {
+        "default": "mdi:thermometer-plus"
+      },
+      "cool_shift": {
+        "default": "mdi:snowflake-thermometer"
+      },
+      "comfort_reset_hours": {
+        "default": "mdi:timer-sand"
       }
     },
     "select": {
@@ -87,6 +111,12 @@
       },
       "opening_bypass": {
         "default": "mdi:window-open-variant"
+      },
+      "comfort_reset_asleep": {
+        "default": "mdi:sleep"
+      },
+      "comfort_reset_away": {
+        "default": "mdi:home-export-outline"
       }
     }
   }

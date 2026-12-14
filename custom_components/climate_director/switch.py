@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
@@ -40,6 +41,8 @@ async def async_setup_entry(
         MasterSwitch(coordinator),
         HolidaySwitch(coordinator),
         GuestSwitch(coordinator),
+        ComfortResetWhenAsleepSwitch(coordinator),
+        ComfortResetWhenAwaySwitch(coordinator),
     ]
     entities.extend(
         ZoneOverrideSwitch(coordinator, zone.zone_id) for zone in coordinator.config.zones
@@ -58,6 +61,8 @@ def wanted_entity_keys(config: DirectorConfig) -> set[str]:
         "master",
         "holiday",
         "guest",
+        "comfort_reset_asleep",
+        "comfort_reset_away",
         *(f"zone_{zone.zone_id}_override" for zone in config.zones),
         *(
             f"opening_{opening.opening_id}_bypass"
@@ -192,6 +197,36 @@ class GuestSwitch(_DirectorSwitch):
 
     def _push(self) -> None:
         self.coordinator.guest_mode = self._is_on
+
+
+class ComfortResetWhenAsleepSwitch(_DirectorSwitch):
+    """Let the wanted temperatures lapse the moment everybody goes to sleep."""
+
+    _attr_translation_key = "comfort_reset_asleep"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:sleep"
+
+    def __init__(self, coordinator: ClimateDirectorCoordinator) -> None:
+        """Set up the switch."""
+        super().__init__(coordinator, "comfort_reset_asleep")
+
+    def _push(self) -> None:
+        self.coordinator.comfort.reset_when_asleep = self._is_on
+
+
+class ComfortResetWhenAwaySwitch(_DirectorSwitch):
+    """Let the wanted temperatures lapse the moment everybody has left the house."""
+
+    _attr_translation_key = "comfort_reset_away"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:home-export-outline"
+
+    def __init__(self, coordinator: ClimateDirectorCoordinator) -> None:
+        """Set up the switch."""
+        super().__init__(coordinator, "comfort_reset_away")
+
+    def _push(self) -> None:
+        self.coordinator.comfort.reset_when_away = self._is_on
 
 
 class ZoneOverrideSwitch(_DirectorSwitch):

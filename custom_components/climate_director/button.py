@@ -49,6 +49,7 @@ async def async_setup_entry(
     async_add_entities(
         ZoneHandStartButton(coordinator, zone.zone_id) for zone in coordinator.config.zones
     )
+    async_add_entities([ComfortResetButton(coordinator)])
 
 
 def wanted_entity_keys(config: DirectorConfig) -> set[str]:
@@ -56,6 +57,7 @@ def wanted_entity_keys(config: DirectorConfig) -> set[str]:
     return {
         *(f"zone_{zone.zone_id}_precondition" for zone in config.zones),
         *(f"zone_{zone.zone_id}_hand_start" for zone in config.zones),
+        "comfort_reset",
     }
 
 
@@ -123,6 +125,25 @@ class ZoneHandStartButton(ClimateDirectorEntity, ButtonEntity):
         for that, not the previous decision.
         """
         self.coordinator.async_hand_start(self._zone_id)
+
+    def _handle_coordinator_update(self) -> None:
+        """Ignore coordinator updates: this button is an input, not an output."""
+
+
+class ComfortResetButton(ClimateDirectorEntity, ButtonEntity):
+    """Puts every wanted temperature back on what the menu says."""
+
+    _attr_translation_key = "comfort_reset"
+    _attr_entity_category = None
+    _attr_icon = "mdi:backup-restore"
+
+    def __init__(self, coordinator: ClimateDirectorCoordinator) -> None:
+        """Set up the reset button."""
+        super().__init__(coordinator, "comfort_reset")
+
+    async def async_press(self) -> None:
+        """Drop everything asked at run time, in every zone and house-wide."""
+        self.coordinator.reset_comfort()
 
     def _handle_coordinator_update(self) -> None:
         """Ignore coordinator updates: this button is an input, not an output."""
