@@ -166,7 +166,7 @@ class CoordinatorSurface:
     consume_pending_override_changes: Callable[[WorldState], tuple[Change, ...]]
     drop_lapsed_override_timers: Callable[[], None]
     note_house_asleep: Callable[[WorldState], WorldState]
-    refresh_comfort: Callable[[], None]
+    build_comfort_config: Callable[[], None]
     expire_comfort: Callable[[WorldState], None]
     async_restore_state: Callable[[], Coroutine[Any, Any, None]]
     async_save_pending_state: Callable[[], None]

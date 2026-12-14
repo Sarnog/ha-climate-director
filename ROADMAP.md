@@ -249,10 +249,6 @@ De uitgewerkte ontwerpvoorstellen voor alles hieronder staan in
 - **Meer conflictbeleiden** — bijvoorbeeld beurtelings (round-robin) of een vast schema
   per dagdeel. Vier beleiden bestaan al (`priority`, `first_come`, `demand`,
   `season_lock`); het uitbreidpunt is er.
-- **`number`-entiteiten voor de drempels per zone** — streeftemperatuur, aanpunt en
-  hysterese zijn nu alleen via de config flow te wijzigen; eigen `number`-entiteiten maken
-  ze bedienbaar zonder de hele installatie te herladen. Staat ook in `ARCHITECTURE.md`
-  onder "Nog te bouwen".
 - **De regelbreedte 100 staat op twee plekken** — `pyproject.toml` en
   `script/_gen_guides_test.py` (`LINE_LENGTH`). Verandert de eerste, dan schrijft de
   generator een uitzonderingenlijst die `ruff format --check` opnieuw wil opmaken; hij
@@ -618,10 +614,6 @@ The worked-out design proposals for everything below live in
 - **More conflict policies** — round-robin, for instance, or a fixed schedule per part of
   the day. Four policies already exist (`priority`, `first_come`, `demand`, `season_lock`);
   the extension point is there.
-- **Per-zone `number` entities for the thresholds** — target temperature, switch-on point
-  and hysteresis can currently only be changed through the config flow; `number` entities
-  of their own would make them controllable without reloading the whole installation. Also
-  listed in `ARCHITECTURE.md` under "Still to build".
 - **The line width 100 stands in two places** — `pyproject.toml` and
   `script/_gen_guides_test.py` (`LINE_LENGTH`). Change the first and the generator writes
   an exception list that `ruff format --check` wants to redo; it should read that width

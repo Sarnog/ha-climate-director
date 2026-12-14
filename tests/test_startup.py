@@ -112,6 +112,9 @@ class StandIn:
     def note_room_presence_now(self) -> None:
         """Deze stand-in leest geen aanwezigheid; de stap hoort wel op het pad."""
 
+    def build_comfort_config(self) -> None:
+        """Deze stand-in kent geen gewenste temperaturen; de stap hoort wel op het pad."""
+
     async def async_evaluate(self) -> None:
         self.evaluated += 1
 

@@ -27,6 +27,7 @@ précédente.
 - [Ce que vous obtenez dans Home Assistant](#ce-que-vous-obtenez-dans-home-assistant)
 - [Les interrupteurs et boutons](#les-interrupteurs-et-boutons)
 - [Actions](#actions)
+- [Régler la température souhaitée](#régler-la-température-souhaitée)
 - [Préparation et pré-refroidissement](#préparation-et-pré-refroidissement)
 - [Une dérogation avec une durée](#une-dérogation-avec-une-durée)
 - [Suivre une dérogation à durée sur le tableau de bord](#suivre-une-dérogation-à-durée-sur-le-tableau-de-bord)
@@ -776,6 +777,16 @@ Un appareil par installation, avec en dessous :
 | `switch.*_contournement_<opening>` | activé = cette ouverture ne compte plus nulle part ; ni pour ses propres zones, ni pour l'arrêt global |
 | `number.*_priorite_<zone>` | la préséance de cette zone ; réglable aussi depuis une automatisation |
 | `number.*_duree_de_la_preparation` | combien de temps dure un appui sur un bouton de préparation |
+| `number.*_<zone>_temperature_souhaitee_en_chauffage` | jusqu'à quelle température cette zone chauffe ; son point de départ et sa consigne suivent |
+| `number.*_<zone>_temperature_souhaitee_en_refroidissement` | jusqu'à quelle température cette zone refroidit ; son point de départ et sa consigne suivent |
+| `number.*_<zone>_bande_morte_du_chauffage` | de combien la pièce peut descendre avant que le chauffage reprenne (sous *Configuration*) |
+| `number.*_<zone>_bande_morte_du_refroidissement` | de combien la pièce peut monter avant que le refroidissement reprenne (sous *Configuration*) |
+| `number.*_decalage_du_chauffage_toute_la_maison` | degrés ajoutés à la température souhaitée en chauffage de toutes les zones à la fois ; +2 pour des invités |
+| `number.*_decalage_du_refroidissement_toute_la_maison` | degrés ajoutés à la température souhaitée en refroidissement de toutes les zones à la fois |
+| `number.*_reinitialiser_les_temperatures_souhaitees_apres_heures_0_jamais` | après ce nombre d'heures tout ce qui est demandé ici revient à ce que dit le menu ; 0 = jamais |
+| `switch.*_reinitialiser_les_temperatures_souhaitees_quand_tout_le_monde_dort` | laisse tout ce qui est demandé ici expirer dès que la maison s'endort |
+| `switch.*_reinitialiser_les_temperatures_souhaitees_quand_tout_le_monde_est_parti` | laisse tout ce qui est demandé ici expirer dès que tout le monde est parti |
+| `button.*_reinitialiser_les_temperatures_souhaitees` | remet d'un coup toutes les températures souhaitées sur ce que dit le menu |
 | `button.*_preparer_<zone>` | prépare ou pré-refroidit cette zone |
 | `button.*_demarrer_<zone>_manuellement` | démarre cette zone à la main à travers l'attente d'un dormeur, le frein de lever ou la plage de silence |
 | `select.*_saison` | règle la saison à la main sur Automatique, Été ou Hiver ; le choix survit à un redémarrage |
@@ -839,6 +850,34 @@ il intervient malgré tout dès qu'une limite de temps expire.
 
 `climate_director.evaluate` est pratique pendant la mise en place. En mode
 ombre, il n'exécute toujours rien — il recalcule seulement.
+
+## Régler la température souhaitée
+
+Les réglages d'une zone comptent trois nombres par tâche : la consigne, le point de départ et la bande morte. Les
+changer un par un dans le menu est fastidieux quand des invités arrivent, alors le director les propose aussi comme
+entités à mettre sur un tableau de bord. Ce que tu règles dans le menu reste la valeur par défaut ; ce que tu demandes
+ici s'y ajoute.
+
+- **Par zone et par tâche** : `number.*_<zone>_temperature_souhaitee_en_chauffage` et
+  `number.*_<zone>_temperature_souhaitee_en_refroidissement` sont la température jusqu'à laquelle la zone chauffe ou
+  refroidit. Le point de départ et la consigne suivent, si bien que les nombres restent cohérents.
+  `number.*_<zone>_bande_morte_du_chauffage` et `number.*_<zone>_bande_morte_du_refroidissement` disent de combien la
+  pièce peut dériver avant que la tâche reprenne.
+- **Pour toute la maison** : `number.*_decalage_du_chauffage_toute_la_maison` et
+  `number.*_decalage_du_refroidissement_toute_la_maison` ajoutent des degrés à toutes les zones à la fois, en plus de
+  la température souhaitée de chaque zone.
+- **Chauffage et refroidissement restent séparés** : si tu demandes un chauffage plus haut que le point où le
+  refroidissement commence, le director le plafonne juste en dessous, avec au moins un demi-degré d'écart. L'entité
+  montre alors `capped_to_celsius` en attribut et le journal contient un avertissement. Une zone aux valeurs
+  inutilisables revient au menu.
+- **Revenir en arrière** : `number.*_reinitialiser_les_temperatures_souhaitees_apres_heures_0_jamais` compte depuis le
+  dernier changement, et 0 veut dire jamais.
+  `switch.*_reinitialiser_les_temperatures_souhaitees_quand_tout_le_monde_dort` et
+  `switch.*_reinitialiser_les_temperatures_souhaitees_quand_tout_le_monde_est_parti` sont facultatifs, et
+  `button.*_reinitialiser_les_temperatures_souhaitees` le fait à la main. Sans eux les valeurs restent jusqu'à ce que
+  tu les changes toi-même ; elles survivent aussi à un redémarrage.
+
+Un exemple de tableau de bord se trouve dans [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).
 
 ## Préparation et pré-refroidissement
 

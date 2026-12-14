@@ -26,6 +26,7 @@ Sigue los pasos de arriba abajo; cada paso se apoya en el anterior.
 - [Qué obtienes en Home Assistant](#qué-obtienes-en-home-assistant)
 - [Los interruptores y botones](#los-interruptores-y-botones)
 - [Acciones](#acciones)
+- [Ajustar la temperatura deseada](#ajustar-la-temperatura-deseada)
 - [Preacondicionamiento](#preacondicionamiento)
 - [Una anulación con duración](#una-anulación-con-duración)
 - [Ver una anulación con duración en el panel](#ver-una-anulación-con-duración-en-el-panel)
@@ -763,6 +764,16 @@ Un dispositivo por instalación, con debajo:
 | `switch.*_puenteo_<opening>` | activado = esta abertura ya no cuenta en ninguna parte; ni para sus propias zonas, ni para la parada global |
 | `number.*_prioridad_<zone>` | la precedencia de esta zona; también configurable desde una automatización |
 | `number.*_duracion_del_preacondicionamiento` | cuánto dura una pulsación de un botón de preacondicionamiento |
+| `number.*_<zone>_temperatura_deseada_para_calentar` | hasta qué temperatura calienta esta zona; su punto de arranque y su consigna la siguen |
+| `number.*_<zone>_temperatura_deseada_para_enfriar` | hasta qué temperatura enfría esta zona; su punto de arranque y su consigna la siguen |
+| `number.*_<zone>_banda_muerta_de_calefaccion` | cuánto puede bajar la habitación antes de que vuelva a empezar la calefacción (en *Configuración*) |
+| `number.*_<zone>_banda_muerta_de_refrigeracion` | cuánto puede subir la habitación antes de que vuelva a empezar la refrigeración (en *Configuración*) |
+| `number.*_desplazamiento_de_calefaccion_toda_la_casa` | grados que se suman a la temperatura deseada de calefacción de todas las zonas a la vez; +2 con visitas |
+| `number.*_desplazamiento_de_refrigeracion_toda_la_casa` | grados que se suman a la temperatura deseada de refrigeración de todas las zonas a la vez |
+| `number.*_restablecer_temperaturas_deseadas_tras_horas_0_nunca` | pasadas estas horas todo lo pedido aquí vuelve a lo que dice el menú; 0 = nunca |
+| `switch.*_restablecer_temperaturas_deseadas_cuando_todos_duermen` | deja caducar todo lo pedido aquí en cuanto la casa se va a dormir |
+| `switch.*_restablecer_temperaturas_deseadas_cuando_todos_se_han_ido` | deja caducar todo lo pedido aquí en cuanto todos se han ido |
+| `button.*_restablecer_temperaturas_deseadas` | devuelve de golpe todas las temperaturas deseadas a lo que dice el menú |
 | `button.*_preacondicionar_<zone>` | preacondiciona esta zona |
 | `button.*_iniciar_<zone>_manualmente` | inicia esta zona a mano a través de la espera de quien duerme, el freno de madrugar o la franja de silencio |
 | `select.*_estacion` | pone la estación a mano en Automático, Verano o Invierno; la elección sobrevive a un reinicio |
@@ -824,6 +835,32 @@ interviene en cuanto vence un límite de tiempo.
 
 `climate_director.evaluate` es práctico durante la puesta en marcha. En modo
 sombra sigue sin ejecutar nada — solo recalcula.
+
+## Ajustar la temperatura deseada
+
+Los ajustes de una zona tienen tres números por tarea: la consigna, el punto de arranque y la banda muerta. Cambiarlos
+uno a uno en el menú da mucho trabajo cuando llegan visitas, así que el director también los ofrece como entidades que
+puedes poner en un panel. Lo que ajustas en el menú sigue siendo el valor por defecto; lo que pides aquí va encima.
+
+- **Por zona y tarea**: `number.*_<zone>_temperatura_deseada_para_calentar` y
+  `number.*_<zone>_temperatura_deseada_para_enfriar` son la temperatura hasta la que la zona calienta o enfría. El
+  punto de arranque y la consigna la siguen, así que los números encajan entre sí.
+  `number.*_<zone>_banda_muerta_de_calefaccion` y `number.*_<zone>_banda_muerta_de_refrigeracion` dicen cuánto puede
+  desviarse la habitación antes de que la tarea vuelva a empezar.
+- **Para toda la casa**: `number.*_desplazamiento_de_calefaccion_toda_la_casa` y
+  `number.*_desplazamiento_de_refrigeracion_toda_la_casa` suman grados a todas las zonas a la vez, encima de la
+  temperatura deseada de cada zona.
+- **Calentar y enfriar siguen separados**: si pides una calefacción más alta que el punto donde empieza la
+  refrigeración, el director la recorta justo por debajo, con al menos medio grado de margen. La entidad muestra
+  entonces `capped_to_celsius` como atributo y el registro lleva un aviso. Una zona con valores inutilizables vuelve a
+  lo que dice el menú.
+- **Volver atrás**: `number.*_restablecer_temperaturas_deseadas_tras_horas_0_nunca` cuenta desde el último cambio, y 0
+  significa nunca. `switch.*_restablecer_temperaturas_deseadas_cuando_todos_duermen` y
+  `switch.*_restablecer_temperaturas_deseadas_cuando_todos_se_han_ido` son opcionales, y
+  `button.*_restablecer_temperaturas_deseadas` lo hace a mano. Sin ellos los valores se quedan hasta que los cambies
+  tú; también sobreviven a un reinicio.
+
+Hay un ejemplo de panel en [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).
 
 ## Preacondicionamiento
 

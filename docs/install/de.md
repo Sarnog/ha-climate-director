@@ -27,6 +27,7 @@ durch; jeder Schritt baut auf dem vorherigen auf.
 - [Was du in Home Assistant bekommst](#was-du-in-home-assistant-bekommst)
 - [Die Schalter und Tasten](#die-schalter-und-tasten)
 - [Aktionen](#aktionen)
+- [Die Wunschtemperatur einstellen](#die-wunschtemperatur-einstellen)
 - [Vorbereiten und Vorkühlen](#vorbereiten-und-vorkühlen)
 - [Eine Übersteuerung mit Laufzeit](#eine-übersteuerung-mit-laufzeit)
 - [Eine Übersteuerung mit Laufzeit auf dem Dashboard](#eine-übersteuerung-mit-laufzeit-auf-dem-dashboard)
@@ -761,6 +762,16 @@ Ein Gerät pro Installation, darunter:
 | `switch.*_uberbruckung_<opening>` | an = diese Öffnung zählt nirgends mehr; nicht für ihre eigenen Zonen und nicht für den hausweiten Stopp |
 | `number.*_prioritat_<zone>` | der Vorrang dieser Zone; auch aus einer Automatisierung setzbar |
 | `number.*_vorbereitungsdauer` | wie lange eine Vorbereitung nach einem Tastendruck dauert |
+| `number.*_<zone>_wunschtemperatur_heizen` | bis zu welcher Temperatur diese Zone heizt; Einschaltpunkt und Sollwert folgen |
+| `number.*_<zone>_wunschtemperatur_kuhlen` | bis zu welcher Temperatur diese Zone kühlt; Einschaltpunkt und Sollwert folgen |
+| `number.*_<zone>_totband_heizen` | wie weit der Raum sinken darf, bevor das Heizen wieder beginnt (unter *Konfiguration*) |
+| `number.*_<zone>_totband_kuhlen` | wie weit der Raum steigen darf, bevor das Kühlen wieder beginnt (unter *Konfiguration*) |
+| `number.*_verschiebung_heizen_ganzes_haus` | Grad, die zur Wunschtemperatur beim Heizen jeder Zone gleichzeitig addiert werden; +2 bei Besuch |
+| `number.*_verschiebung_kuhlen_ganzes_haus` | Grad, die zur Wunschtemperatur beim Kühlen jeder Zone gleichzeitig addiert werden |
+| `number.*_wunschtemperaturen_zurucksetzen_nach_stunden_0_nie` | nach so vielen Stunden fällt alles hier Gewünschte auf das Menü zurück; 0 = nie |
+| `switch.*_wunschtemperaturen_zurucksetzen_wenn_alle_schlafen` | lässt alles hier Gewünschte verfallen, sobald das Haus schlafen geht |
+| `switch.*_wunschtemperaturen_zurucksetzen_wenn_alle_weg_sind` | lässt alles hier Gewünschte verfallen, sobald alle weg sind |
+| `button.*_wunschtemperaturen_zurucksetzen` | setzt alle Wunschtemperaturen auf einmal auf das zurück, was das Menü sagt |
 | `button.*_<zone>_vorbereiten` | heizt oder kühlt diese Zone vor |
 | `button.*_<zone>_von_hand_starten` | startet diese Zone von Hand durch das Warten auf einen Schläfer, die Aufsteh-Bremse oder das Ruhefenster |
 | `select.*_jahreszeit` | stellt die Jahreszeit von Hand auf Automatisch, Sommer oder Winter; die Wahl überlebt einen Neustart |
@@ -822,6 +833,29 @@ einer Ruhezeit oder einer Anforderung). So bleibt eine Zone, in der sich nichts
 
 `climate_director.evaluate` ist praktisch beim Einrichten. Im Schattenmodus
 führt er weiterhin nichts aus — er rechnet nur neu.
+
+## Die Wunschtemperatur einstellen
+
+Die Einstellungen einer Zone kennen pro Aufgabe drei Zahlen: den Sollwert, den Einschaltpunkt und das Totband. Sie
+einzeln im Menü zu ändern ist mühsam, wenn Besuch kommt, deshalb bietet der Director sie auch als Entitäten an, die du
+auf ein Dashboard legst. Was du im Menü einstellst, bleibt die Vorgabe; was du hier verlangst, kommt obendrauf.
+
+- **Pro Zone und Aufgabe**: `number.*_<zone>_wunschtemperatur_heizen` und `number.*_<zone>_wunschtemperatur_kuhlen`
+  sind die Temperatur, bis zu der die Zone heizt oder kühlt. Einschaltpunkt und Sollwert folgen, sodass die Zahlen
+  zueinander passen. `number.*_<zone>_totband_heizen` und `number.*_<zone>_totband_kuhlen` sagen, wie weit der Raum
+  abweichen darf, bevor die Aufgabe neu beginnt.
+- **Für das ganze Haus**: `number.*_verschiebung_heizen_ganzes_haus` und `number.*_verschiebung_kuhlen_ganzes_haus`
+  addieren Grad bei jeder Zone gleichzeitig, zusätzlich zur Wunschtemperatur dieser Zone.
+- **Heizen und Kühlen bleiben getrennt**: verlangst du Heizen höher, als Kühlen beginnt, kappt der Director es knapp
+  unter dem Kühlpunkt, mit mindestens einem halben Grad Abstand. Die Entität zeigt dann `capped_to_celsius` als
+  Attribut, und das Log enthält eine Warnung. Eine Zone mit unbrauchbaren Werten fällt auf das Menü zurück.
+- **Zurückfallen**: `number.*_wunschtemperaturen_zurucksetzen_nach_stunden_0_nie` zählt ab der letzten Änderung, und 0
+  bedeutet nie. `switch.*_wunschtemperaturen_zurucksetzen_wenn_alle_schlafen` und
+  `switch.*_wunschtemperaturen_zurucksetzen_wenn_alle_weg_sind` sind optional, und
+  `button.*_wunschtemperaturen_zurucksetzen` erledigt es von Hand. Ohne diese bleiben die Werte stehen, bis du sie
+  selbst änderst; sie überstehen auch einen Neustart.
+
+Ein Dashboard-Beispiel steht in [`docs/gewenste-temperatuur.md`](../gewenste-temperatuur.md).
 
 ## Vorbereiten und Vorkühlen
 

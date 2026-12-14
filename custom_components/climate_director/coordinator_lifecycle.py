@@ -212,7 +212,7 @@ async def async_on_hass_started(coordinator: CoordinatorSurface, _hass: HomeAssi
         #
         # The entities have filled in their saved wishes; apply them once before
         # the first decision.
-        coordinator.refresh_comfort()
+        coordinator.build_comfort_config()
         coordinator.lifecycle.restored = True
         coordinator.note_room_presence_now()
         coordinator.async_save_pending_state()

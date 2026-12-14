@@ -1541,10 +1541,6 @@ verwachting in plaats van op het nu toetsen.
 **Meer conflictbeleiden.** `ConflictPolicy.ROUND_ROBIN` en `DAY_PART` in `circuit_policy.py`,
 met de circuitgeschiedenis als invoer.
 
-**`number`-entiteiten voor de drempels.** Per zone `number`-entiteiten voor streef-, aanpunt
-en hysterese; zelfde runtime-patroon als de prioriteits-`number`s (RestoreEntity, terugval
-op de geconfigureerde waarde).
-
 **Documenteren dat meerdere installaties mogen.** Alleen `docs/install/<taal>.md` per taal
 bijwerken; de code en tests ondersteunen het al.
 
@@ -1582,6 +1578,7 @@ wil indelen, wijzigt eerst dit hoofdstuk.
 | `engine/manual_sources.py` | de eenmalige melding over handbediende bronnen | `manual_only_problems` |
 | `engine/candidates.py` | wie mag meedoen | `handed_over`, `collect_wishes`, `serving`, de exclusieve groepen, `standing_firm` |
 | `engine/grants.py` | wie krijgt de taak | `resolve_with_fallbacks`, `resolve_circuits`, `zone_reasons`, `manual_conflict`, `exclusive_rival`, `stand_down` |
+| `engine/comfort.py` | de gewenste temperatuur als één knop: setpoint, aanpunt en dode band afleiden, afkappen tegen botsen met de andere taak, terugvallen | `Comfort`, `Applied`, `Capped`, `apply_comfort`, `stop_point`, `GAP` |
 | `engine/commands.py` | het commando bouwen | `build_commands`, `generator_commands` |
 | `engine/command_stops.py` | de stopboekhouding en het samenvouwen | `opening_rest_bookkeeping`, `stop_blocked`, `ignores_openings`, `collapse_shared`, `claim` |
 | `engine/command_reasons.py` | waarom een apparaat niets krijgt | `was_running`, `received_heat`, `unreadable_reason`, `untouched_reason`, `opening_stop_reason`, `opening_rest_hold`, `idle_mode` |
@@ -1603,6 +1600,8 @@ wil indelen, wijzigt eerst dit hoofdstuk.
 | `coordinator_tracking.py` | wat een apparaat zelf doet | `_handle_change`, `_notice_precipitation`, `_notice_hand`, `_note_commanded_off`, `_note_commanded_on`, `_we_wanted_it_off`, `_we_wanted_it_on` |
 | `coordinator_round.py` | één beslisronde en haar klok | `_async_evaluate`, `_remember_families`, `_with_family_history`, `_schedule_deferral`, `_cancel_pending_deferral`, de klokherhaling |
 | `coordinator_reporting.py` | wat de koppeling meet en meldt | `unusable_entities`, `unsupported_modes`, `waiting_seconds`, `unusable_latest`, `stuck_zones` en de bijbehorende notitie- en meldfuncties |
+| `coordinator_comfort.py` | de gewenste temperaturen toepassen en laten vervallen | `refresh_comfort`, `build_comfort_config`, `comfort_changed`, `reset_comfort`, `expire_comfort` |
+| `number_comfort.py` | de `number`-entiteiten voor de gewenste temperatuur | `ZoneWantedNumber`, `ZoneBandNumber`, `HouseShiftNumber`, `ComfortResetHoursNumber`, `resolve_restored` |
 | `coordinator_events.py` | de events naar buiten | `_fire_events`, `_fire_refusals`, `_refusal_data`, `_friendly`, `_open_openings`, `_event_data`, `wanted` |
 | `hand_start.py` | de handstart in de koppeling | `HandStartMixin`: herkenning, opslag en verval van een handstart |
 | `hand.py` | de hand aan het apparaat | `HandMixin`: `zones_of`, `zones_handed_back`, `everyone_asleep`, `house_is_empty` |
@@ -1874,6 +1873,7 @@ zetten ruim tachtig privé attributen ervan; elk onderdeel houdt nu zijn eigen s
 | `coordinator_reporting.py` | `ReportingState` (`coordinator.reporting`) | `unusable_since`, `unusable_latest`, `unsupported_since`, `unapplied`, `waiting` |
 | `coordinator_events.py` | `EventsState` (`coordinator.events`) | `refused` |
 | `coordinator_lifecycle.py` | `LifecycleState` (`coordinator.lifecycle`) | `restored`, `closing` |
+| `coordinator_comfort.py` | `ComfortState` (`coordinator.comfort`) | `wanted`, `band`, `shift`, `capped`, `fallen_back`, `reset_hours`, `reset_when_asleep`, `reset_when_away`, `reset_at`, `was_asleep`, `was_away` |
 
 Wat een mixin bezit en een onderdeel moet lezen (de verzoeken en de overbrugging
 van de vooruit-verzoeken, de teruggegeven handen, het thuiskomst- en
@@ -3673,10 +3673,6 @@ rather than the now.
 **More conflict policies.** `ConflictPolicy.ROUND_ROBIN` and `DAY_PART` in `circuit_policy.py`,
 with the circuit history as input.
 
-**Per-zone `number` entities for the thresholds.** Per-zone `number` entities for the
-target, switch-on point and hysteresis; the same runtime pattern as the priority `number`s
-(RestoreEntity, fallback to the configured value).
-
 **Document that several installations may sit side by side.** Only update
 `docs/install/<language>.md` per language; the code and tests already support it.
 
@@ -3713,6 +3709,7 @@ agreement; whoever wants to rearrange a file changes this chapter first.
 | `engine/manual_sources.py` | the one-time notice about hand-operated sources | `manual_only_problems` |
 | `engine/candidates.py` | who may take part | `handed_over`, `collect_wishes`, `serving`, the exclusive groups, `standing_firm` |
 | `engine/grants.py` | who gets the duty | `resolve_with_fallbacks`, `resolve_circuits`, `zone_reasons`, `manual_conflict`, `exclusive_rival`, `stand_down` |
+| `engine/comfort.py` | the wanted temperature as one dial: derive setpoint, switch-on point and dead band, cap against clashing with the other duty, fall back | `Comfort`, `Applied`, `Capped`, `apply_comfort`, `stop_point`, `GAP` |
 | `engine/commands.py` | building the command | `build_commands`, `generator_commands` |
 | `engine/command_stops.py` | the stop bookkeeping and collapsing | `opening_rest_bookkeeping`, `stop_blocked`, `ignores_openings`, `collapse_shared`, `claim` |
 | `engine/command_reasons.py` | why an appliance gets nothing | `was_running`, `received_heat`, `unreadable_reason`, `untouched_reason`, `opening_stop_reason`, `opening_rest_hold`, `idle_mode` |
@@ -3734,6 +3731,8 @@ agreement; whoever wants to rearrange a file changes this chapter first.
 | `coordinator_tracking.py` | what an appliance does by itself | `_handle_change`, `_notice_precipitation`, `_notice_hand`, `_note_commanded_off`, `_note_commanded_on`, `_we_wanted_it_off`, `_we_wanted_it_on` |
 | `coordinator_round.py` | one decision round and its clock | `_async_evaluate`, `_remember_families`, `_with_family_history`, `_schedule_deferral`, `_cancel_pending_deferral`, the clock repetition |
 | `coordinator_reporting.py` | what the binding measures and reports | `unusable_entities`, `unsupported_modes`, `waiting_seconds`, `unusable_latest`, `stuck_zones` and the note and report functions beside them |
+| `coordinator_comfort.py` | applying the wanted temperatures and letting them lapse | `refresh_comfort`, `build_comfort_config`, `comfort_changed`, `reset_comfort`, `expire_comfort` |
+| `number_comfort.py` | the `number` entities for the wanted temperature | `ZoneWantedNumber`, `ZoneBandNumber`, `HouseShiftNumber`, `ComfortResetHoursNumber`, `resolve_restored` |
 | `coordinator_events.py` | the events going out | `_fire_events`, `_fire_refusals`, `_refusal_data`, `_friendly`, `_open_openings`, `_event_data`, `wanted` |
 | `hand_start.py` | the hand start in the binding | `HandStartMixin`: recognition, storage and expiry of a hand start |
 | `hand.py` | the hand at the appliance | `HandMixin`: `zones_of`, `zones_handed_back`, `everyone_asleep`, `house_is_empty` |
@@ -4004,6 +4003,7 @@ to read and set well over eighty private attributes of it; each part now keeps i
 | `coordinator_reporting.py` | `ReportingState` (`coordinator.reporting`) | `unusable_since`, `unusable_latest`, `unsupported_since`, `unapplied`, `waiting` |
 | `coordinator_events.py` | `EventsState` (`coordinator.events`) | `refused` |
 | `coordinator_lifecycle.py` | `LifecycleState` (`coordinator.lifecycle`) | `restored`, `closing` |
+| `coordinator_comfort.py` | `ComfortState` (`coordinator.comfort`) | `wanted`, `band`, `shift`, `capped`, `fallen_back`, `reset_hours`, `reset_when_asleep`, `reset_when_away`, `reset_at`, `was_asleep`, `was_away` |
 
 What a mixin owns and a part must read (the pre-conditioning requests and their
 bypass, the handed-back hands, the homecoming and sleep moment, the storage) gets

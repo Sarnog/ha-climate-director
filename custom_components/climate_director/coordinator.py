@@ -361,6 +361,9 @@ class ClimateDirectorCoordinator(
     def refresh_comfort(self, *args: Any, **kwargs: Any) -> Any:
         return coordinator_comfort.refresh_comfort(self, *args, **kwargs)
 
+    def build_comfort_config(self, *args: Any, **kwargs: Any) -> Any:
+        return coordinator_comfort.build_comfort_config(self, *args, **kwargs)
+
     def comfort_changed(self, *args: Any, **kwargs: Any) -> Any:
         return coordinator_comfort.comfort_changed(self, *args, **kwargs)
 

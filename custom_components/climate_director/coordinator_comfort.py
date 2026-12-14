@@ -29,7 +29,20 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def refresh_comfort(coordinator: CoordinatorSurface) -> None:
+    """Rebuild the configuration and let the entities show the outcome.
+
+    Rebuilds the configuration and lets everything that hangs on it follow.
+    """
+    build_comfort_config(coordinator)
+    coordinator.async_update_listeners()
+
+
+def build_comfort_config(coordinator: CoordinatorSurface) -> None:
     """Rebuild the configuration `decide()` uses from the base and the comfort asked.
+
+    Publiceert niets: bij het opstarten publiceert alleen de eerste beslissing.
+
+    Publishes nothing: at startup only the first decision publishes.
 
     Wat afgekapt is of terugviel wordt één keer gemeld, op het moment dat het
     verandert: elke ronde opnieuw zou het logboek vullen.
@@ -64,7 +77,6 @@ def refresh_comfort(coordinator: CoordinatorSurface) -> None:
             )
     state.capped = applied.capped
     state.fallen_back = applied.fallen_back
-    coordinator.async_update_listeners()
 
 
 def comfort_changed(coordinator: CoordinatorSurface) -> None:
