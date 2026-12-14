@@ -879,6 +879,12 @@
       "zone_cool_band": {
         "name": "Totzone Kühlen"
       },
+      "zone_heat_shift": {
+        "name": "Verschiebung Heizen"
+      },
+      "zone_cool_shift": {
+        "name": "Verschiebung Kühlen"
+      },
       "heat_shift": {
         "name": "Verschiebung Heizen"
       },

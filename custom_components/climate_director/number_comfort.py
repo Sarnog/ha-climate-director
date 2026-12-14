@@ -34,17 +34,13 @@ from homeassistant.util import dt as dt_util
 
 from .coordinator import ClimateDirectorCoordinator
 from .engine import ModeFamily
-from .engine.comfort import GAP, stop_point
+from .engine.comfort import GAP, SHIFT_LIMIT, stop_point
 from .entity import ClimateDirectorEntity, zone_device_info
 
 #: Waar de gewenste temperatuur tussen mag liggen; ruimer dan wat een huis nodig heeft.
 #: Between which values the wanted temperature may lie; wider than a house needs.
 WANTED_MIN = 5.0
 WANTED_MAX = 35.0
-
-#: De huisbrede verschuiving, in graden naar boven of beneden.
-#: The house-wide shift, in degrees up or down.
-SHIFT_LIMIT = 5.0
 
 #: Hoeveel uur de timer maximaal mag duren.
 #: The longest the timer may run, in hours.
@@ -258,6 +254,63 @@ class ZoneBandNumber(_ZoneComfortNumber):
             band.pop(self._key, None)
         else:
             band[self._key] = value
+        self.coordinator.comfort_changed()
+        self.async_write_ha_state()
+
+
+class ZoneShiftNumber(_ZoneComfortNumber):
+    """Een verschuiving voor één zone, bovenop de huisbrede.
+
+    A shift for one zone, on top of the house-wide one. Together they stay within
+    `SHIFT_LIMIT`: the house at +5 and a zone at +5 still gives +5 for that zone.
+    """
+
+    _attr_icon = "mdi:thermometer-plus"
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_native_min_value = -SHIFT_LIMIT
+    _attr_native_max_value = SHIFT_LIMIT
+    _attr_native_step = GAP
+    _attr_mode = NumberMode.SLIDER
+
+    def __init__(
+        self, coordinator: ClimateDirectorCoordinator, zone_id: str, family: ModeFamily
+    ) -> None:
+        """Set up the shift entity for one zone and duty."""
+        self._family = family
+        super().__init__(coordinator, zone_id, "shift")
+        self._attr_translation_key = f"zone_{family.value}_shift"
+        if family is ModeFamily.COOL:
+            self._attr_icon = "mdi:snowflake-thermometer"
+
+    async def async_added_to_hass(self) -> None:
+        """Restore the shift that was set before the restart."""
+        await super().async_added_to_hass()
+        last = await self.async_get_last_state()
+        value = _float(last.state) if last is not None else None
+        if value is not None and value != 0:
+            self.coordinator.comfort.zone_shift[self._key] = min(
+                max(value, -SHIFT_LIMIT), SHIFT_LIMIT
+            )
+
+    @property
+    def native_value(self) -> float:
+        """Return the shift of this zone alone, before the house-wide one."""
+        return self.coordinator.comfort.zone_shift.get(self._key, 0.0)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return what the zone really gets: house and zone together, capped."""
+        comfort = self.coordinator.comfort
+        total = comfort.shift.get(self._family, 0.0) + self.native_value
+        return {"effective_shift_celsius": min(max(total, -SHIFT_LIMIT), SHIFT_LIMIT)}
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Set a new shift for this zone; zero clears it."""
+        shift = self.coordinator.comfort.zone_shift
+        if value == 0:
+            shift.pop(self._key, None)
+        else:
+            shift[self._key] = value
         self.coordinator.comfort_changed()
         self.async_write_ha_state()
 

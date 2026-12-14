@@ -52,6 +52,12 @@
       "zone_cool_band": {
         "default": "mdi:arrow-expand-vertical"
       },
+      "zone_heat_shift": {
+        "default": "mdi:thermometer-plus"
+      },
+      "zone_cool_shift": {
+        "default": "mdi:snowflake-thermometer"
+      },
       "heat_shift": {
         "default": "mdi:thermometer-plus"
       },

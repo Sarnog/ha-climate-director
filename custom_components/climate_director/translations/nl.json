@@ -879,6 +879,12 @@
       "zone_cool_band": {
         "name": "Dode band koelen"
       },
+      "zone_heat_shift": {
+        "name": "Verschuiving verwarmen"
+      },
+      "zone_cool_shift": {
+        "name": "Verschuiving koelen"
+      },
       "heat_shift": {
         "name": "Verschuiving verwarmen"
       },

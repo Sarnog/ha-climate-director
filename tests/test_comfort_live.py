@@ -71,6 +71,9 @@ class TestTheEntities:
             "zone_zolder_heat_band",
             "heat_shift",
             "cool_shift",
+            "zone_woonkamer_heat_shift",
+            "zone_woonkamer_cool_shift",
+            "zone_zolder_heat_shift",
             "comfort_reset_hours",
             "comfort_reset_asleep",
             "comfort_reset_away",
@@ -79,6 +82,7 @@ class TestTheEntities:
         # de zolder koelt niet: dan ook geen koelentiteiten
         assert "zone_zolder_cool_wanted" not in keys
         assert "zone_zolder_cool_band" not in keys
+        assert "zone_zolder_cool_shift" not in keys
 
     async def test_they_start_on_what_the_menu_says(self, home: LiveHome) -> None:
         assert float(home.value("zone_woonkamer_heat_wanted")) == 21.0
@@ -118,6 +122,17 @@ class TestAskingForWarmer:
         # nul wist de verschuiving weer
         await set_number(home, "heat_shift", 0)
         assert home.coordinator.config is home.coordinator.base_config
+
+    async def test_a_zone_shift_moves_that_zone_on_top_of_the_house(self, home: LiveHome) -> None:
+        await set_number(home, "heat_shift", 0.5)
+        await set_number(home, "zone_zolder_heat_shift", 1.0)
+        assert heating_stop(home) == 21.5
+        assert heating_stop(home, "zolder") == 21.5
+        assert float(home.value("zone_zolder_heat_shift")) == 1.0
+        assert home.values("zone_zolder_heat_shift")["effective_shift_celsius"] == 1.5
+        # nul wist alleen de verschuiving van de zone
+        await set_number(home, "zone_zolder_heat_shift", 0)
+        assert heating_stop(home, "zolder") == 20.5
 
     async def test_asking_for_what_the_menu_says_is_no_request(self, home: LiveHome) -> None:
         await set_number(home, "zone_woonkamer_heat_wanted", 22.0)

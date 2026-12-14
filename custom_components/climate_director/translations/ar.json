@@ -879,6 +879,12 @@
       "zone_cool_band": {
         "name": "النطاق الميت للتبريد"
       },
+      "zone_heat_shift": {
+        "name": "إزاحة التدفئة"
+      },
+      "zone_cool_shift": {
+        "name": "إزاحة التبريد"
+      },
       "heat_shift": {
         "name": "إزاحة التدفئة"
       },

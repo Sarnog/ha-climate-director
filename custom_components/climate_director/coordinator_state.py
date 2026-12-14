@@ -248,6 +248,9 @@ class ComfortState:
     shift: dict[ModeFamily, float] = field(default_factory=dict)
     """Huisbrede verschuiving per taak / house-wide shift per duty."""
 
+    zone_shift: dict[tuple[str, ModeFamily], float] = field(default_factory=dict)
+    """Verschuiving per `(zone_id, taak)`, bovenop de huisbrede / shift per zone and duty."""
+
     capped: tuple[Capped, ...] = ()
     """Wat de laatste keer is teruggebracht om verwarmen en koelen uit elkaar te houden.
 
@@ -288,4 +291,6 @@ class ComfortState:
 
     def asked(self) -> bool:
         """Return whether anything differs from the configuration."""
-        return bool(self.wanted or self.band or any(self.shift.values()))
+        return bool(
+            self.wanted or self.band or any(self.shift.values()) or any(self.zone_shift.values())
+        )

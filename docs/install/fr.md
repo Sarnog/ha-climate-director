@@ -880,6 +880,8 @@ demandez ici s'y ajoute.
 - **Pour toute la maison** : `number.*_decalage_chauffage` et
   `number.*_decalage_refroid` ajoutent des degrés à toutes les zones à la fois, en plus de
   la température souhaitée de chaque zone.
+- **Par zone** : chaque zone a aussi son propre décalage chauffage et refroidissement, qui s'ajoute. Avec celui de
+  toute la maison, le total est de ±5 °C au plus : maison +5 et zone +5 donne +5, pas +10.
 - **Chauffage et refroidissement restent séparés** : si vous demandez un chauffage plus haut que le point où le
   refroidissement commence, le director le plafonne juste en dessous, avec au moins un demi-degré d'écart. L'entité
   montre alors `capped_to_celsius` en attribut et le journal contient un avertissement. Une zone aux valeurs

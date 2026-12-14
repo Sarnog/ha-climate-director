@@ -864,6 +864,8 @@ puedes poner en un panel. Lo que ajustas en el menú sigue siendo el valor por d
 - **Para toda la casa**: `number.*_desplaz_calefaccion` y
   `number.*_desplaz_refriger` suman grados a todas las zonas a la vez, encima de la
   temperatura deseada de cada zona.
+- **Por zona**: cada zona tiene además su propio desplazamiento de calefacción y refrigeración, que se suma. Junto
+  con el de toda la casa, el máximo es ±5 °C: casa +5 y zona +5 da +5, no +10.
 - **Calentar y enfriar siguen separados**: si pides una calefacción más alta que el punto donde empieza la
   refrigeración, el director la recorta justo por debajo, con al menos medio grado de margen. La entidad muestra
   entonces `capped_to_celsius` como atributo y el registro lleva un aviso. Una zona con valores inutilizables vuelve a
