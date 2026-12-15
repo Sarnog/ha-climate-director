@@ -197,6 +197,9 @@ Pick your language for the full, step-by-step guide:
 | Español | [Guía de instalación (Español)](docs/install/es.md) |
 | العربية | [دليل التثبيت (العربية)](docs/install/ar.md) |
 
+Adjust the wanted temperature quickly, for one zone or the whole house, with a dashboard example:
+[Wanted temperature](docs/gewenste-temperatuur.md#wanted-temperature-quick-adjust).
+
 ### Installing
 
 **Requires:** Home Assistant **2025.3** or newer — the integration registers its entities
