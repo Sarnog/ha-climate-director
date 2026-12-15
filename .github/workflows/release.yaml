@@ -1,0 +1,66 @@
+name: Release
+
+# Maakt een tag en GitHub-release zodra de versie in manifest.json op main
+# verandert. De releasetekst komt uit docs/releases/<versie>.md; ontbreekt dat
+# bestand, dan genereert GitHub de tekst uit de gemergede PR's.
+# Handmatig starten kan ook (Actions -> Release -> Run workflow), bijvoorbeeld
+# voor een versie waarvan de tag nog ontbreekt.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/climate_director/manifest.json
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versie zonder v, bijvoorbeeld 8.5.2 (leeg = versie uit manifest.json)"
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag en release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # nodig voor tag en release
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Bepaal de versie
+        id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          # Invoer komt van buiten: eerst controleren, dan pas gebruiken
+          version="${INPUT_VERSION:-$(python3 -c 'import json;print(json.load(open("custom_components/climate_director/manifest.json"))["version"])')}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Ongeldige versie: $version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Maak de release als de tag nog niet bestaat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          tag="v${VERSION}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag bestaat al, niets te doen."
+            exit 0
+          fi
+          notes="docs/releases/${VERSION}.md"
+          if [ -f "$notes" ]; then
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title "Climate Director ${VERSION}" --notes-file "$notes"
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title "Climate Director ${VERSION}" --generate-notes
+          fi
